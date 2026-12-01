@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeptaCore — Site em construção</title>
+<meta name="description" content="O novo site da HeptaCore está em construção. Voltamos em breve.">
+<meta name="theme-color" content="#141DA6">
+<link rel="icon" type="image/svg+xml" href="Logomark-blue.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#1E2AD6;
+    --brand-deep:#141DA6;
+    --brand-lt:#5B67FF;
+    --white:#F7FBFF;
+    --muted:rgba(247,251,255,.72);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    min-height:100vh;
+    display:flex;flex-direction:column;
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--white);
+    background:linear-gradient(180deg,var(--brand-deep) 0%,var(--brand) 45%,#3F4BF2 75%,var(--brand-lt) 100%);
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+  }
+
+  /* nuvens: manchas brancas desfocadas */
+  .clouds{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .clouds i{position:absolute;border-radius:50%;background:#8C96FF;filter:blur(60px);opacity:.35}
+  .clouds i:nth-child(1){width:46vw;height:22vw;left:-8vw;top:30vh}
+  .clouds i:nth-child(2){width:40vw;height:18vw;right:-6vw;top:34vh}
+  .clouds i:nth-child(3){width:70vw;height:24vw;left:15vw;bottom:-10vw;opacity:.45}
+
+  header{
+    position:relative;z-index:2;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:24px clamp(20px,4vw,44px);
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;letter-spacing:-.01em}
+  .brand{gap:4px}
+  .brand img{width:44px;height:44px;margin:-10px 0 -10px -10px}
+
+  main{
+    position:relative;z-index:1;flex:1;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:0 20px 7vh;text-align:center;
+  }
+
+  /* palco: texto gigante ao fundo + logomark na frente */
+  .stage{position:relative;width:100%;display:grid;place-items:center}
+  .backdrop{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);
+    font-size:clamp(80px,18.5vw,300px);font-weight:800;letter-spacing:-.05em;line-height:1;
+    color:rgba(255,255,255,.12);white-space:nowrap;user-select:none;
+  }
+  .mark{position:relative;width:clamp(150px,22vw,240px);aspect-ratio:1}
+  .mark svg{width:100%;height:100%;overflow:visible}
+  .blk{fill:var(--white);opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+  .mark .shadow{
+    position:absolute;left:50%;bottom:-14px;width:80%;height:18px;transform:translateX(-50%);
+    background:radial-gradient(closest-side,rgba(6,9,70,.45),transparent);
+    opacity:0;transition:opacity .6s ease;
+  }
+  .mark.built .shadow{opacity:1}
+  .mark.built svg{animation:float 5s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-8px)}}
+
+  @keyframes drop{
+    0%{opacity:0;transform:translateY(-140%)}
+    60%{opacity:1;transform:translateY(0) scaleY(.92)}
+    80%{transform:translateY(0) scaleY(1.03)}
+    100%{opacity:1;transform:none}
+  }
+  .blk.in{animation:drop .7s cubic-bezier(.3,.7,.3,1) forwards}
+
+  h1{
+    margin-top:clamp(36px,6vh,56px);
+    font-size:clamp(28px,4.4vw,44px);font-weight:700;letter-spacing:-.03em;line-height:1.1;
+  }
+  p.lead{margin-top:10px;font-size:clamp(15px,1.5vw,17px);color:var(--muted)}
+
+  footer{position:relative;z-index:1;padding:20px;text-align:center;font-size:12px;color:var(--muted)}
+
+  @media (prefers-reduced-motion:reduce){
+    .blk{opacity:1}
+    .blk.in,.mark.built svg{animation:none}
+    .mark .shadow{opacity:1}
+  }
+</style>
+</head>
+<body>
+<div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header>
+  <div class="brand"><img src="Logomark-white.svg" alt="">HeptaCore</div>
+</header>
+
+<main>
+  <div class="stage">
+    <div class="backdrop" aria-hidden="true">EM BREVE</div>
+    <div class="mark" id="mark">
+      <svg viewBox="293 308 540 540" role="img" aria-label="Logotipo da HeptaCore">
+        <path class="blk" d="M293 692C293 678.745 303.745 668 317 668H473V824C473 837.255 462.255 848 449 848H317C303.745 848 293 837.255 293 824V692Z"/>
+        <path class="blk" d="M653 668H833V824C833 837.255 822.255 848 809 848H677C663.745 848 653 837.255 653 824V668Z"/>
+        <path class="blk" d="M473 488H653V668H473V488Z"/>
+        <path class="blk" d="M653 488H833V668H653V488Z"/>
+        <path class="blk" d="M293 332C293 318.745 303.745 308 317 308H449C462.255 308 473 318.745 473 332V488H317C303.745 488 293 477.255 293 464V332Z"/>
+        <path class="blk" d="M653 332C653 318.745 663.745 308 677 308H809C822.255 308 833 318.745 833 332V488H653V332Z"/>
+      </svg>
+      <span class="shadow" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <h1>Estamos construindo algo sólido</h1>
+  <p class="lead">Seis peças no lugar. A sétima é você — o novo site está chegando.</p>
+</main>
+
+<footer>© <span id="year">2026</span> HeptaCore</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const blks = document.querySelectorAll('.blk');
+    blks.forEach((b, i) => setTimeout(() => b.classList.add('in'), 300 + i * 220));
+    setTimeout(() => document.getElementById('mark').classList.add('built'), 300 + blks.length * 220 + 500);
+  }
+</script>
+</body>
+</html>
