@@ -3,133 +3,452 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HeptaCore|Site em construção</title>
-<meta name="description" content="O novo site da HeptaCore está em construção. Voltamos em breve.">
-<meta name="theme-color" content="#141DA6">
-<link rel="icon" type="image/svg+xml" href="Logomark-blue.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --brand:#1E2AD6;
-    --brand-deep:#141DA6;
-    --brand-lt:#5B67FF;
-    --white:#F7FBFF;
-    --muted:rgba(247,251,255,.72);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
-  body{
-    min-height:100vh;
-    display:flex;flex-direction:column;
-    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-    color:var(--white);
-    background:linear-gradient(180deg,var(--brand-deep) 0%,var(--brand) 45%,#3F4BF2 75%,var(--brand-lt) 100%);
-    overflow:hidden;
-    -webkit-font-smoothing:antialiased;
-    position:relative;
-  }
+<title>Automação com IA e sistemas para empresas | HeptaCore</title>
+<meta name="description" content="Sistemas, sites e automação com IA criados a partir do processo da sua empresa. Diagnóstico gratuito e sem compromisso, para empresas de todo o Brasil.">
+<link rel="canonical" href="https://heptacore-theta.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="HeptaCore">
+<meta property="og:title" content="Sistemas e automação com IA criados a partir do processo da sua empresa">
+<meta property="og:description" content="Sistemas, sites e automação com IA criados a partir do processo da sua empresa. Diagnóstico gratuito e sem compromisso, para empresas de todo o Brasil.">
+<meta property="og:url" content="https://heptacore-theta.vercel.app/">
+<meta property="og:image" content="https://heptacore-theta.vercel.app/img/compartilhamento.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7FBFF">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/space-grotesk-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<!-- Fora do atraso (decisão do usuário): o mosaico do hero e os retratos em mosaico -->
+<script src="js/mosaico.js" defer data-fora-do-atraso></script>
+<!-- efeitos: as bibliotecas, no atraso, antes do script.js -->
+<script data-atrasar data-src="js/bibliotecas.js"></script>
+<script data-atrasar data-src="script.js"></script>
+<!-- JSON-LD: a organização, o serviço, a página e as perguntas da página. Os endereços entram na publicação (skills/revisao.md), quando o domínio estiver decidido. -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"#organizacao","name":"HeptaCore","description":"Sistemas, sites e automação com IA para empresas pequenas e médias, criados a partir do processo de cada empresa.","logo":"img/logo-azul.svg","areaServed":{"@type":"Country","name":"Brasil"},"founder":[{"@type":"Person","name":"Gabriel","jobTitle":"Cofundador e CTO"},{"@type":"Person","name":"Victor","jobTitle":"Cofundador e CMO"}],"knowsAbout":["Automação com IA","Agente de IA para WhatsApp","Sistemas sob medida","Sites e funis de vendas","Integração de sistemas"]},
+{"@type":"Service","@id":"#servico","name":"Sistemas e automação com IA para empresas","serviceType":"Automação com IA para empresas","provider":{"@id":"#organizacao"},"areaServed":{"@type":"Country","name":"Brasil"},"audience":{"@type":"BusinessAudience","name":"Empresas pequenas e médias"},"offers":{"@type":"Offer","name":"Diagnóstico gratuito","price":"0","priceCurrency":"BRL"}},
+{"@type":"WebPage","@id":"#pagina","name":"Automação com IA e sistemas para empresas | HeptaCore","description":"Sistemas, sites e automação com IA criados a partir do processo da sua empresa. Diagnóstico gratuito e sem compromisso, para empresas de todo o Brasil.","inLanguage":"pt-BR","about":{"@id":"#servico"},"publisher":{"@id":"#organizacao"}},
+{"@type":"FAQPage","@id":"#duvidas","mainEntity":[{"@type":"Question","name":"O diagnóstico é gratuito mesmo?","acceptedAnswer":{"@type":"Answer","text":"Sim. Você não paga pelo diagnóstico e recebe o plano por escrito, mesmo que decida não contratar."}},{"@type":"Question","name":"Quanto custa um sistema?","acceptedAnswer":{"@type":"Answer","text":"O valor depende do processo que o sistema vai cobrir e de quantas ferramentas ele precisa ligar. Por isso, o valor sai depois do diagnóstico, com o escopo e o resultado combinados por escrito."}},{"@type":"Question","name":"Preciso trocar as ferramentas que já uso?","acceptedAnswer":{"@type":"Answer","text":"Na maior parte dos projetos, não. A etapa de integração liga o sistema novo ao WhatsApp, ao Pix, à nota fiscal e ao sistema de gestão que a empresa já tem."}},{"@type":"Question","name":"A minha equipe não é de tecnologia. Ela vai conseguir usar?","acceptedAnswer":{"@type":"Answer","text":"O sistema é desenhado a partir do jeito que a equipe já trabalha, e o treinamento faz parte do projeto. A equipe aprende com as tarefas do próprio dia a dia."}},{"@type":"Question","name":"A IA vai responder os meus clientes de um jeito estranho?","acceptedAnswer":{"@type":"Answer","text":"A IA responde as perguntas de sempre com as informações que você aprovou. Quando o cliente pede uma pessoa, ou quando a pergunta sai do combinado, ela passa a conversa para alguém da equipe."}},{"@type":"Question","name":"Fico preso a vocês depois que o sistema estiver pronto?","acceptedAnswer":{"@type":"Answer","text":"O acompanhamento é mensal e sem fidelidade, e o sistema e os dados são da sua empresa."}},{"@type":"Question","name":"A minha empresa é desorganizada demais para ter um sistema?","acceptedAnswer":{"@type":"Answer","text":"O diagnóstico existe para isso. Antes de construir, desenhamos o processo como ele é hoje, e a organização costuma começar nesse desenho."}},{"@type":"Question","name":"Vocês atendem a minha cidade?","acceptedAnswer":{"@type":"Answer","text":"Atendemos empresas de todo o Brasil, com as conversas e os treinamentos à distância."}}]}
+]}
+</script>
+<!-- rastreamento: o código do Google Tag Manager entra aqui, na etapa 6, preso ao consentimento (skills/lgpd.md) -->
+<script>
+/* ===== carregador dos scripts ===== */
+// Todo JavaScript carrega depois da primeira interação (toque, clique, tecla, roda ou movimento do
+// mouse), na ordem da página, para não pesar na carga. O arquivo atrasado leva data-atrasar e data-src
+// no lugar do src, e o código escrito na página leva data-atrasar e type="text/atrasado". O que fica
+// fora do atraso entra do jeito normal e leva data-fora-do-atraso.
+(() => {
+  const html = document.documentElement;
+  // A classe js liga o estado inicial dos efeitos. Com o script.js atrasado, ela entra só quando ele
+  // roda, e a página aparece pronta até a primeira interação.
+  if (!document.querySelector('script[data-atrasar][data-src$="script.js"]')) html.classList.add('js');
 
-  /* nuvens: manchas brancas desfocadas */
-  .clouds{position:fixed;inset:0;pointer-events:none;z-index:0}
-  .clouds i{position:absolute;border-radius:50%;background:#8C96FF;filter:blur(60px);opacity:.35}
-  .clouds i:nth-child(1){width:46vw;height:22vw;left:-8vw;top:30vh}
-  .clouds i:nth-child(2){width:40vw;height:18vw;right:-6vw;top:34vh}
-  .clouds i:nth-child(3){width:70vw;height:24vw;left:15vw;bottom:-10vw;opacity:.45}
+  const INTERACOES = ['pointerdown', 'keydown', 'touchstart', 'wheel', 'mousemove'];
+  let pronto = false;
+  const pendentes = [];
+  const carregar = () => {
+    INTERACOES.forEach((ev) => removeEventListener(ev, carregar, { passive: true }));
+    if (window.CriativiaAtrasado) return;
+    window.CriativiaAtrasado = true;
+    window.CriativiaInteracao = performance.now();
+    const fila = [...document.querySelectorAll('script[data-atrasar]')];
+    const proximo = () => {
+      const original = fila.shift();
+      if (!original) {
+        pronto = true;
+        pendentes.splice(0).forEach((el) => (el.tagName === 'FORM' ? el.requestSubmit() : el.click()));
+        return;
+      }
+      const novo = document.createElement('script');
+      novo.setAttribute('data-depois', '');
+      if (original.dataset.src) {
+        novo.src = original.dataset.src;
+        novo.onload = novo.onerror = proximo;
+        original.after(novo);
+      } else {
+        novo.textContent = original.textContent;
+        original.after(novo);
+        proximo();
+      }
+    };
+    proximo();
+  };
+  INTERACOES.forEach((ev) => addEventListener(ev, carregar, { passive: true }));
 
-  header{
-    position:relative;z-index:2;
-    display:flex;align-items:center;justify-content:space-between;
-    padding:24px clamp(20px,4vw,44px);
-  }
-  .brand{display:block;line-height:0}
-  .brand img{height:24px;width:auto}
-
-  main{
-    position:relative;z-index:1;flex:1;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    padding:0 20px 7vh;text-align:center;
-  }
-
-  /* palco: texto gigante ao fundo + logomark na frente */
-  .stage{position:relative;width:100%;display:grid;place-items:center}
-  .backdrop{
-    position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);
-    font-size:clamp(80px,18.5vw,300px);font-weight:800;letter-spacing:-.05em;line-height:1;
-    color:rgba(255,255,255,.12);white-space:nowrap;user-select:none;
-  }
-  .mark{position:relative;width:clamp(135px,19vw,215px);aspect-ratio:1}
-  .mark svg{width:100%;height:100%;overflow:visible}
-  .blk{fill:var(--white);opacity:0;transform-box:fill-box;transform-origin:50% 100%}
-  .mark .shadow{
-    position:absolute;left:50%;bottom:-14px;width:80%;height:18px;transform:translateX(-50%);
-    background:radial-gradient(closest-side,rgba(6,9,70,.45),transparent);
-    opacity:0;transition:opacity .6s ease;
-  }
-  .mark.built .shadow{opacity:1}
-  .mark.built svg{animation:float 5s ease-in-out infinite}
-  @keyframes float{50%{transform:translateY(-8px)}}
-
-  @keyframes drop{
-    0%{opacity:0;transform:translateY(-140%)}
-    60%{opacity:1;transform:translateY(0) scaleY(.92)}
-    80%{transform:translateY(0) scaleY(1.03)}
-    100%{opacity:1;transform:none}
-  }
-  .blk.in{animation:drop .7s cubic-bezier(.3,.7,.3,1) forwards}
-
-  h1{
-    margin-top:clamp(36px,6vh,56px);
-    font-size:clamp(26px,3.9vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1.1;
-  }
-  p.lead{margin-top:10px;font-size:clamp(14px,1.35vw,16px);color:var(--muted)}
-
-  footer{position:relative;z-index:1;padding:20px;text-align:center;font-size:12px;color:var(--muted)}
-
-  @media (prefers-reduced-motion:reduce){
-    .blk{opacity:1}
-    .blk.in,.mark.built svg{animation:none}
-    .mark .shadow{opacity:1}
-  }
-</style>
+  // Um clique num botão rastreado ou um envio de formulário antes de os scripts chegarem espera por
+  // eles e acontece logo depois, com o destino, a campanha e o evento. O clique também conta como
+  // interação, para quem navega pelo leitor de tela.
+  const segurar = (ev) => {
+    if (pronto) return;
+    const alvo = ev.type === 'submit' ? ev.target : ev.target.closest && ev.target.closest('[data-evento]');
+    if (!alvo) return;
+    ev.preventDefault();
+    if (!pendentes.includes(alvo)) pendentes.push(alvo);
+    carregar();
+  };
+  addEventListener('click', segurar, true);
+  addEventListener('submit', segurar, true);
+})();
+/* ===== fim do carregador dos scripts ===== */
+</script>
 </head>
 <body>
-<div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>
-
-<header>
-  <div class="brand"><img src="heptalogo-white.svg" alt="HeptaCore"></div>
-</header>
-
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  
+  
+  <symbol id="i-whatsapp" viewBox="0 0 20 20"><path d="M3 3h14v11H8l-4 3.5V14H3z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 8.5h6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-planilha" viewBox="0 0 20 20"><path d="M3 3h14v14H3zM3 8h14M3 12.5h14M8 3v14" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-site" viewBox="0 0 20 20"><path d="M2 3.5h16v13H2zM2 7.5h16M5 5.5h1M8 5.5h1" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-funil" viewBox="0 0 20 20"><path d="M2.5 3.5h15l-5.5 7v6l-4-2v-4z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-busca" viewBox="0 0 20 20"><path d="M8.5 14.5a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM13 13l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-agenda" viewBox="0 0 20 20"><path d="M3 4.5h14v12.5H3zM3 8.5h14M7 2.5v4M13 2.5v4M7 12h2v2H7z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-pix" viewBox="0 0 20 20"><path d="M10 2.5l7.5 7.5-7.5 7.5L2.5 10zM6.5 10h7" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-nota" viewBox="0 0 20 20"><path d="M4.5 2.5h7.5l3.5 3.5v11.5h-11zM12 2.5v3.5h3.5M7.5 10h5M7.5 13h5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-painel" viewBox="0 0 20 20"><path d="M3 3h14v14H3zM6.5 14v-3M10 14V7M13.5 14V9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-automacao" viewBox="0 0 20 20"><path d="M16 9a6 6 0 0 0-11-2.5M4 11a6 6 0 0 0 11 2.5M5 3v3.5h3.5M15 17v-3.5h-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-integracao" viewBox="0 0 20 20"><path d="M2.5 6.5h5v5h-5zM12.5 8.5h5v5h-5zM7.5 9h2.5v2h2.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-ia" viewBox="0 0 20 20"><path d="M5.5 5.5h9v9h-9zM8.5 8.5h3v3h-3zM8 2.5v3M12 2.5v3M8 14.5v3M12 14.5v3M2.5 8h3M2.5 12h3M14.5 8h3M14.5 12h3" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-pessoa" viewBox="0 0 20 20"><path d="M7 3h6v6H7zM3.5 17.5v-3.5h13v3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  
+  <symbol id="i-clinica" viewBox="0 0 20 20"><path d="M7.5 2.5h5v5h5v5h-5v5h-5v-5h-5v-5h5z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-caminhao" viewBox="0 0 20 20"><path d="M1.5 4.5h10v9h-10zM11.5 7.5h4l3 3v3h-7M5 16.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM14.5 16.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-escritorio" viewBox="0 0 20 20"><path d="M2.5 6h15v11h-15zM7 6V3h6v3M2.5 10.5h15M9 9.5h2v2H9z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-loja" viewBox="0 0 20 20"><path d="M3 8v9h14V8M2 3.5h16L17 8H3zM8 17v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  
+  <symbol id="i-email" viewBox="0 0 20 20"><path d="M2.5 4.5h15v11h-15zM2.5 5l7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 20 20"><path d="M10 17.5a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zM10 5.5V10h3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  
+  <symbol id="i-seta" viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="M3.5 10.5l4 4 9-9" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 20 20"><path d="M10 3.5v13M3.5 10h13" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-menos" viewBox="0 0 20 20"><path d="M3.5 10h13" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-fechar" viewBox="0 0 20 20"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  
+  <symbol id="h-pecas" viewBox="0 0 22.33 22.33">
+    <path fill="currentColor" d="M7.4433 21.3375C7.4433 21.8856 6.99902 22.33 6.45093 22.33H0.992464C0.444352 22.33 0 21.8856 0 21.3375V15.8791C2.06239e-05 15.331 0.444365 14.8867 0.992464 14.8867H7.4433V21.3375Z"/>
+    <path fill="currentColor" d="M21.3375 0C21.8856 0 22.33 0.444352 22.33 0.992464V21.3375C22.33 21.8856 21.8856 22.33 21.3375 22.33H15.8791C15.331 22.33 14.8867 21.8856 14.8867 21.3375V14.8867H7.4433V7.4433H14.8867V0.992464C14.8867 0.444365 15.331 2.06235e-05 15.8791 0H21.3375Z"/>
+    <path fill="currentColor" d="M6.45093 0C6.99902 2.09918e-05 7.4433 0.444365 7.4433 0.992464V7.4433H0.992464C0.444365 7.4433 2.09922e-05 6.99902 0 6.45093V0.992464C0 0.444352 0.444352 0 0.992464 0H6.45093Z"/>
+  </symbol>
+  
+  <symbol id="h-encaixe" viewBox="0 0 22.33 22.33">
+    <rect x="0.4" y="7.84" width="6.64" height="6.64" rx="0.88" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
+  </symbol>
+</svg>
 <main>
-  <div class="stage">
-    <div class="backdrop" aria-hidden="true">EM BREVE</div>
-    <div class="mark" id="mark">
-      <svg viewBox="293 308 540 540" role="img" aria-label="Logotipo da HeptaCore">
-        <path class="blk" d="M293 692C293 678.745 303.745 668 317 668H473V824C473 837.255 462.255 848 449 848H317C303.745 848 293 837.255 293 824V692Z"/>
-        <path class="blk" d="M653 668H833V824C833 837.255 822.255 848 809 848H677C663.745 848 653 837.255 653 824V668Z"/>
-        <path class="blk" d="M473 488H653V668H473V488Z"/>
-        <path class="blk" d="M653 488H833V668H653V488Z"/>
-        <path class="blk" d="M293 332C293 318.745 303.745 308 317 308H449C462.255 308 473 318.745 473 332V488H317C303.745 488 293 477.255 293 464V332Z"/>
-        <path class="blk" d="M653 332C653 318.745 663.745 308 677 308H809C822.255 308 833 318.745 833 332V488H653V332Z"/>
-      </svg>
-      <span class="shadow" aria-hidden="true"></span>
+
+<!-- ===== seção: hero ===== -->
+<div class="nevoa-topo">
+<div class="planta">
+<section class="bloco hero" id="hero">
+  <span class="bloco__passa"></span>
+  <div class="hero__topo">
+    <a class="hero__logo" href="#hero" aria-label="HeptaCore (início da página)" data-primeira-tela style="--atraso: 0ms"><img src="img/logo-azul.svg" alt="HeptaCore" width="142" height="24"></a>
+    <h1 class="t-h1 hero__titulo" data-primeira-tela style="--atraso: 80ms">Sistemas e automação com IA criados a partir do <span class="destaque">processo</span> da sua empresa</h1>
+    <p class="t-sub hero__sub" data-primeira-tela style="--atraso: 220ms">Primeiro entendemos como a sua empresa vende e atende. Depois criamos o sistema, o site e a automação que tiram o retrabalho da sua equipe, sem obrigar ninguém a mudar o jeito de trabalhar.</p>
+    <div class="hero__acao" data-primeira-tela style="--atraso: 340ms">
+      <a class="botao botao--principal" href="agendar.html" data-evento="destino" data-origem="hero">Agendar meu diagnóstico gratuito</a>
+      <p class="hero__provas t-nota"><span>Experiência em sistemas para operações offshore, de logística e hospitalares</span><span aria-hidden="true">·</span><span>Empresas de todo o Brasil</span></p>
     </div>
   </div>
+  <div class="hero__painel">
+    <div class="mosaico" data-mosaico data-forma="fluxo" data-anima></div>
+    <div class="ui hero__ui" role="img" aria-label="Conversa no WhatsApp: às 22h47 um cliente pede um horário, a resposta automática oferece 9h ou 10h30, ele escolhe 9h e o horário é confirmado, com a agenda atualizada">
+      <div class="ui__topo" aria-hidden="true"><span class="icone-quadrado"><svg class="icone" viewBox="0 0 20 20"><use href="#i-whatsapp"/></svg></span><span class="ui__nome">Atendimento · WhatsApp</span><span class="ui__status">IA ativa</span></div>
+      <div class="ui__corpo mensagens" data-conversa aria-hidden="true">
+        <div class="mensagens__msg" data-mensagem="recebida" data-mensagem-espera="500"><p class="mensagens__balao">Oi! Tem horário amanhã de manhã?<span class="mensagens__hora">22:47</span></p></div>
+        <div class="mensagens__msg" data-mensagem="enviada" data-mensagem-espera="700"><p class="mensagens__balao">Tem sim: 9h ou 10h30. Qual fica melhor?<span class="mensagens__hora">22:47</span></p></div>
+        <div class="mensagens__msg" data-mensagem="recebida" data-mensagem-espera="600"><p class="mensagens__balao">9h<span class="mensagens__hora">22:48</span></p></div>
+        <div class="mensagens__msg" data-mensagem="enviada" data-mensagem-espera="700"><p class="mensagens__balao">Confirmado para amanhã, às 9h. Mandamos o lembrete uma hora antes.<span class="mensagens__hora">22:48</span></p></div>
+      </div>
+      <div class="ui__rodape" aria-hidden="true"><svg class="icone" viewBox="0 0 20 20"><use href="#i-agenda"/></svg><span><b>Agenda atualizada</b> · o pedido entrou no painel</span></div>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+<!-- ===== fim da seção: hero ===== -->
 
-  <h1>Estamos construindo algo sólido</h1>
-  <p class="lead">Seis peças no lugar. A sétima é você, o novo site está chegando.</p>
+<div class="planta">
+
+<!-- ===== seção: problema ===== -->
+<section class="bloco secao problema" id="problema">
+  <span class="bloco__passa"></span>
+  <div class="problema__grade">
+    <div class="problema__visual" aria-hidden="true" data-entra>
+      <div class="fluxo">
+        <svg class="fluxo__linhas" viewBox="0 0 600 380" preserveAspectRatio="none"><path class="fluxo__curva fluxo__curva--solta" d="M110 70 C 220 70, 230 150, 270 175"/><path class="fluxo__curva fluxo__curva--solta" d="M110 190 C 190 190, 200 195, 255 190"/><path class="fluxo__curva fluxo__curva--solta" d="M110 310 C 220 310, 230 230, 270 205"/><path class="fluxo__curva fluxo__curva--solta" d="M345 190 C 400 190, 420 120, 490 110"/><path class="fluxo__curva fluxo__curva--solta" d="M345 190 C 400 190, 430 270, 470 280"/></svg>
+        <span class="pilula pilula--solta" style="left:18%;top:18%"><svg class="icone" viewBox="0 0 20 20"><use href="#i-whatsapp"/></svg>WhatsApp</span>
+        <span class="pilula pilula--solta" style="left:18%;top:50%"><svg class="icone" viewBox="0 0 20 20"><use href="#i-planilha"/></svg>Planilha</span>
+        <span class="pilula pilula--solta" style="left:18%;top:82%"><svg class="icone" viewBox="0 0 20 20"><use href="#i-pessoa"/></svg>A sua cabeça</span>
+        <span class="nucleo nucleo--vazio">?</span>
+        <span class="pilula pilula--solta" style="left:84%;top:29%">Orçamento</span>
+        <span class="pilula pilula--solta" style="left:82%;top:74%">Cliente</span>
+      </div>
+    </div>
+    <div class="problema__texto" data-entra>
+      <span class="etiqueta">O dia a dia</span>
+      <h2 class="t-h2">O processo da sua empresa está espalhado entre o WhatsApp, a planilha e a sua cabeça</h2>
+      <p class="t-sub">Como nada liga uma parte à outra, quem faz a ligação é você.</p>
+      <p class="t-corpo">São 23h e você ainda responde cliente no WhatsApp, porque a resposta que fica para amanhã vira um cliente fechando com outro. O orçamento que a equipe montou de manhã ainda não saiu, porque o preço está numa planilha que só você atualiza. Na reunião de segunda, ninguém sabe ao certo quantos pedidos estão parados.</p>
+      <p class="t-corpo">Muita empresa já tentou resolver isso com uma ferramenta pronta. O robô de WhatsApp foi assinado, pediu que a equipe trabalhasse do jeito dele e ficou parado depois de poucos meses. <b>A ferramenta pronta espera que a sua empresa se adapte a ela</b>, e a equipe acaba fazendo o mesmo trabalho duas vezes, uma no sistema e outra no WhatsApp.</p>
+    </div>
+  </div>
+</section>
+<!-- ===== fim da seção: problema ===== -->
+
+<!-- ===== seção: agora ===== -->
+<section class="bloco secao agora" id="agora">
+  <span class="bloco__passa"></span>
+  <div class="titulo-bloco titulo-bloco--par" data-entra>
+    <div><span class="etiqueta">Por que agora</span><h2 class="t-h2"><span class="apagado">A IA já chegou à sua empresa,</span> mas ainda não chegou ao processo</h2></div>
+    <p class="t-sub">Segundo o Sebrae e a FGV, em 2025, 51% dos pequenos negócios já usavam IA, e o uso mais comum era criar imagens e textos para as redes.</p>
+  </div>
+  <div class="agora__lados" data-cascata>
+    <div class="card agora__lado">
+      <span class="rotulo">Onde a IA está hoje</span>
+      <ul class="agora__barras" role="list">
+        <li><span>Criar imagens e vídeos</span><b>74%</b><i style="--v: 74%" aria-hidden="true"></i></li>
+        <li><span>Escrever textos para redes, e-mails e anúncios</span><b>65%</b><i style="--v: 65%" aria-hidden="true"></i></li>
+      </ul>
+      <p class="t-nota">Entre os pequenos negócios que já usam IA. Fonte: <a href="https://www.omie.com.br/blog/inteligencia-artificial-pequenos-negocios-sebrae/" rel="noopener" target="_blank">Pulso dos Pequenos Negócios, Sebrae e FGV IBRE, 2025</a>.</p>
+    </div>
+    <div class="agora__seta" aria-hidden="true"><svg viewBox="0 0 48 12"><path d="M0 6 H44 M38 1 L44 6 L38 11"/></svg></div>
+    <div class="card agora__lado">
+      <span class="rotulo">Onde o tempo da equipe vai</span>
+      <ul class="agora__tarefas" role="list">
+        <li><svg class="icone" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-agenda"/></svg>Confirmar horário<i aria-hidden="true"></i></li>
+        <li><svg class="icone" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-nota"/></svg>Refazer orçamento<i aria-hidden="true"></i></li>
+        <li><svg class="icone" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-pix"/></svg>Cobrar cliente<i aria-hidden="true"></i></li>
+        <li><svg class="icone" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-busca"/></svg>Procurar informação<i aria-hidden="true"></i></li>
+      </ul>
+    </div>
+  </div>
+  <p class="t-corpo agora__conclusao" data-entra>Escrever um post mais rápido ajuda, só que o tempo da sua equipe vai embora em outras tarefas: confirmar horário, refazer orçamento, cobrar cliente e procurar informação. As grandes empresas usam a IA nessas tarefas, porque têm um time de tecnologia para ligar a IA aos sistemas delas. <b>Quando a IA entra no processo, a tarefa repetida passa a acontecer sozinha</b>, e a sua equipe fica com o trabalho que precisa de uma pessoa.</p>
+</section>
+<!-- ===== fim da seção: agora ===== -->
+
+</div>
+<div class="planta"><div class="hachura" aria-hidden="true"></div></div>
+<div class="planta">
+
+<!-- ===== seção: o-que-fazemos ===== -->
+<section class="bloco secao servicos" id="o-que-fazemos">
+  <span class="bloco__passa"></span>
+  <div class="titulo-bloco titulo-bloco--par" data-entra>
+    <div><span class="etiqueta">O que fazemos</span><h2 class="t-h2">Sistemas, sites e automação com IA para empresas que vendem e atendem todo dia</h2></div>
+    <p class="t-sub">Cuidamos das duas pontas do processo: o cliente que chega e o trabalho que vem depois da venda.</p>
+  </div>
+  <div class="bento" data-cascata>
+    <article class="bento__card bento--8 card servico">
+      <div class="servico__arte servico__arte--fluxo" aria-hidden="true"><div class="fluxo">
+        <svg class="fluxo__linhas" viewBox="0 0 600 380" preserveAspectRatio="none"><path class="fluxo__curva" d="M110 70 C 210 70, 220 190, 264 190"/><path class="fluxo__curva" d="M110 190 L 264 190"/><path class="fluxo__curva" d="M110 310 C 210 310, 220 190, 264 190"/><path class="fluxo__curva" d="M336 190 C 390 190, 400 50, 480 50"/><path class="fluxo__curva" d="M336 190 C 400 190, 410 145, 480 145"/><path class="fluxo__curva" d="M336 190 C 400 190, 410 235, 480 235"/><path class="fluxo__curva" d="M336 190 C 390 190, 400 330, 480 330"/><path class="fluxo__corre" d="M110 70 C 210 70, 220 190, 264 190"/><path class="fluxo__corre" d="M110 310 C 210 310, 220 190, 264 190"/><path class="fluxo__corre" d="M336 190 C 400 190, 410 145, 480 145"/><path class="fluxo__corre" d="M336 190 C 390 190, 400 330, 480 330"/></svg>
+        <span class="pilula" style="left:14%;top:18%"><svg class="icone" viewBox="0 0 20 20"><use href="#i-site"/></svg>Site</span><span class="pilula" style="left:14%;top:50%"><svg class="icone" viewBox="0 0 20 20"><use href="#i-whatsapp"/></svg>WhatsApp</span><span class="pilula" style="left:14%;top:82%"><svg class="icone" viewBox="0 0 20 20"><use href="#i-busca"/></svg>Google</span>
+        <span class="nucleo"><svg viewBox="0 0 22.33 22.33"><use href="#h-pecas"/></svg></span>
+        <span class="pilula" style="left:86%;top:13%"><svg class="icone" viewBox="0 0 20 20"><use href="#i-agenda"/></svg>Agenda</span><span class="pilula" style="left:86%;top:38%"><svg class="icone" viewBox="0 0 20 20"><use href="#i-pix"/></svg>Cobrança</span><span class="pilula" style="left:85%;top:62%"><svg class="icone" viewBox="0 0 20 20"><use href="#i-nota"/></svg>Nota fiscal</span><span class="pilula" style="left:86%;top:87%"><svg class="icone" viewBox="0 0 20 20"><use href="#i-painel"/></svg>Painel</span>
+      </div></div>
+      <div class="servico__texto"><span class="rotulo">Para operar</span><h3 class="t-h3">Integração.</h3><p class="t-corpo">O sistema conversa com o que você já usa, como o WhatsApp, o Pix, a nota fiscal e o sistema de gestão.</p></div>
+    </article>
+    <article class="bento__card bento--4 card servico">
+      <div class="servico__arte" aria-hidden="true"><div class="ui ui--plano"><div class="ui__corpo mensagens">
+        <div class="mensagens__msg" data-mensagem="recebida"><p class="mensagens__balao">Vocês abrem no sábado?<span class="mensagens__hora">23:12</span></p></div>
+        <div class="mensagens__msg" data-mensagem="enviada"><p class="mensagens__balao">Abrimos das 8h às 12h. Quer deixar um horário marcado?<span class="mensagens__hora">23:12</span></p></div>
+      </div></div></div>
+      <div class="servico__texto"><span class="rotulo">Para vender</span><h3 class="t-h3">Atendimento no WhatsApp com IA.</h3><p class="t-corpo">As perguntas de sempre, como horário, preço, endereço e status do pedido, têm resposta na hora, e uma pessoa da equipe entra quando o cliente precisa.</p></div>
+    </article>
+    <article class="bento__card bento--4 card servico">
+      <div class="servico__arte" aria-hidden="true"><div class="ui-site"><div class="ui-site__barra"><i></i><i></i><i></i></div><div class="ui-site__corpo"><b>Agende sua visita</b><span class="ui-site__linha" style="width:90%"></span><span class="ui-site__linha" style="width:70%"></span><span class="ui-site__botao">Pedir orçamento</span></div></div></div>
+      <div class="servico__texto"><span class="rotulo">Para vender</span><h3 class="t-h3">Site e funil de vendas.</h3><p class="t-corpo">O cliente encontra a sua empresa no Google, entende a oferta e pede o orçamento sem esperar alguém responder.</p></div>
+    </article>
+    <article class="bento__card bento--4 card servico">
+      <div class="servico__arte" aria-hidden="true"><div class="ui ui--plano"><div class="ui__lista"><div><svg class="icone" viewBox="0 0 20 20"><use href="#i-nota"/></svg>Orçamento enviado<span>3 dias</span></div><div><svg class="icone" viewBox="0 0 20 20"><use href="#i-relogio"/></svg>Lembrete ao cliente<span class="ui__alerta">Hoje</span></div></div></div></div>
+      <div class="servico__texto"><span class="rotulo">Para vender</span><h3 class="t-h3">Acompanhamento das propostas.</h3><p class="t-corpo">O orçamento enviado tem lembrete, e o cliente que sumiu recebe um contato no dia certo.</p></div>
+    </article>
+    <article class="bento__card bento--4 card servico">
+      <div class="servico__arte" aria-hidden="true"><div class="ui ui--plano"><div class="ui__lista"><div><svg class="icone" viewBox="0 0 20 20"><use href="#i-check"/></svg>Pedido recebido<span>Equipe</span></div><div><svg class="icone" viewBox="0 0 20 20"><use href="#i-check"/></svg>Em execução<span>Oficina</span></div><div><svg class="icone" viewBox="0 0 20 20"><use href="#i-relogio"/></svg>Entrega<span class="ui__alerta">Sexta</span></div></div></div></div>
+      <div class="servico__texto"><span class="rotulo">Para operar</span><h3 class="t-h3">Sistema sob medida.</h3><p class="t-corpo">O pedido, a agenda, o estoque ou a ordem de serviço ficam num lugar só, do jeito que a sua equipe já trabalha.</p></div>
+    </article>
+    <article class="bento__card bento--6 card servico">
+      <div class="servico__arte" aria-hidden="true"><div class="ui ui--plano"><div class="ui__numeros"><div><b>12</b><small>Entraram</small></div><div><b class="ui__alerta">2</b><small>Parados</small></div><div><b>9</b><small>Saíram</small></div></div><div class="ui__lista"><div><svg class="icone" viewBox="0 0 20 20"><use href="#i-relogio"/></svg>Pedido aguardando peça<span class="ui__alerta">Parado</span></div></div></div></div>
+      <div class="servico__texto"><span class="rotulo">Para operar</span><h3 class="t-h3">Painel da empresa.</h3><p class="t-corpo">Você vê o que entrou, o que está parado e o que saiu, sem montar planilha.</p></div>
+    </article>
+    <article class="bento__card bento--6 card servico">
+      <div class="servico__arte" aria-hidden="true"><div class="ui ui--plano"><div class="ui__lista"><div><svg class="icone" viewBox="0 0 20 20"><use href="#i-agenda"/></svg>Confirmação de horário<span>Enviada</span></div><div><svg class="icone" viewBox="0 0 20 20"><use href="#i-pix"/></svg>Cobrança<span>Enviada</span></div><div><svg class="icone" viewBox="0 0 20 20"><use href="#i-whatsapp"/></svg>Aviso ao cliente<span>Enviado</span></div></div></div></div>
+      <div class="servico__texto"><span class="rotulo">Para operar</span><h3 class="t-h3">Automação das tarefas repetidas.</h3><p class="t-corpo">A confirmação de horário, a cobrança, o documento e o aviso ao cliente saem sozinhos.</p></div>
+    </article>
+  </div>
+  <p class="servicos__acao" data-entra><a class="botao botao--principal" href="agendar.html" data-evento="destino" data-origem="o-que-fazemos">Agendar meu diagnóstico gratuito</a></p>
+</section>
+<!-- ===== fim da seção: o-que-fazemos ===== -->
+
+<!-- ===== seção: metodo ===== -->
+<section class="bloco secao metodo" id="metodo">
+  <span class="bloco__passa"></span>
+  <div class="titulo-bloco titulo-bloco--centro" data-entra>
+    <span class="etiqueta">Método Hepta</span>
+    <h2 class="t-h2"><span class="apagado">Como criamos um sistema a partir do</span> processo da sua empresa</h2>
+    <p class="t-sub">Todo projeto passa por seis etapas, do primeiro dia até o sistema rodando com a sua equipe.</p>
+  </div>
+  <div class="h-escala" data-cascata aria-hidden="true">
+    <div class="h-escala__peca h-escala__peca--1"><b>01</b><span>Diagnóstico</span></div><div></div><div class="h-escala__peca h-escala__peca--2"><b>02</b><span>Desenho</span></div>
+    <div class="h-escala__encaixe"><b>07</b><span>Sua empresa</span></div><div class="h-escala__peca"><b>03</b><span>Construção</span></div><div class="h-escala__peca"><b>04</b><span>Integração</span></div>
+    <div class="h-escala__peca h-escala__peca--5"><b>05</b><span>Treinamento</span></div><div></div><div class="h-escala__peca h-escala__peca--6"><b>06</b><span>Acompanhamento</span></div>
+  </div>
+  <ol class="metodo__etapas" role="list" data-cascata>
+    <li><span class="rotulo">01</span><b>Diagnóstico.</b> <span>Entendemos como a sua empresa vende e atende antes de propor qualquer sistema.</span></li>
+    <li><span class="rotulo">02</span><b>Desenho.</b> <span>Definimos o que o sistema vai fazer e o resultado que ele precisa entregar, com número.</span></li>
+    <li><span class="rotulo">03</span><b>Construção.</b> <span>Desenvolvemos o sistema, o site ou a automação, e você acompanha cada entrega.</span></li>
+    <li><span class="rotulo">04</span><b>Integração.</b> <span>Ligamos o sistema às ferramentas que a empresa já usa.</span></li>
+    <li><span class="rotulo">05</span><b>Treinamento.</b> <span>A sua equipe aprende a usar o sistema com as tarefas do dia a dia dela.</span></li>
+    <li><span class="rotulo">06</span><b>Acompanhamento.</b> <span>Medimos se funcionou e ajustamos o sistema quando a empresa muda.</span></li>
+  </ol>
+  <p class="t-corpo metodo__fecho" data-entra>Hepta quer dizer sete, e o nosso H tem seis peças, uma para cada etapa. <b>A sétima peça é a sua empresa</b>, porque o sistema só funciona quando se encaixa no jeito que ela trabalha.</p>
+</section>
+<!-- ===== fim da seção: metodo ===== -->
+
+<!-- ===== seção: quem-faz ===== -->
+<section class="bloco secao quem-faz" id="quem-faz">
+  <span class="bloco__passa"></span>
+  <div class="titulo-bloco titulo-bloco--par" data-entra>
+    <div><span class="etiqueta">Quem faz</span><h2 class="t-h2">A HeptaCore nasceu em operações onde um erro atrasa um navio</h2></div>
+    <p class="t-sub">Criamos automação e IA para operações offshore, de logística e hospitalares, e trouxemos esse cuidado para empresas que não têm um time de TI.</p>
+  </div>
+  <div class="quem-faz__grade">
+    <div class="quem-faz__pessoas" data-cascata>
+      <figure class="quem-faz__pessoa">
+        <div class="retrato" data-retrato="aaaaaaaaaaaaaaaaaaaa99999aaaaaaaaaaaaaaaaa8a8968988aaaaaaaaaaaaa9644222345678889aaaaaa7588575869989aaaaaaaaaa8983111100111113799aaaaaa6698544966888899aaaaaa95631000110000111258aaaaaa8998584867335589aaaaaa83110000000000011127aaaaaa99a99a9a9a455589aaaaa9620000000000001111159aaaaaaa99aaaa9a7855789aaaa9410000000011234554248aaaaaaa999999996854333aaaa9200000000134567777558aaaaaaa9aa9a9a97865334aaaa7100000000245556677657aaaaaaaaaaaaaaa8999999aaaa8100000001245566777658aaaaaaaaaaaaaaa999998aaaaa7000000011245566677768aaaaaaaaaaaaaaa999999aaaa95000000112344432356568aaaaaaaaaaaaaaaaaaaaaaaaa94000001123433332345348aaaaaaaaaaaaaaaaaaaaaaaaa95012221234433332355358aaaaaaaaaaaaaaaa9aaaaaaaa97123343234454444567569aaaaaaaaaaaaaaaaaaaaaaaaaa823433433445666666768aaaaaaaaaaaaaaaa9aaaaaaaaaa942444433344567655778aaaaaaaaaaaaaaaa999a99aaaaa971354333345567544568aaaaaaaaaaaaaaaa99999aaaaaaa94244333345566642358aaaaaaaaaaaaaaaa999999aaaaaa98223223344556654469aaaaaaaaaaaaa9999999999aaaaaa9513223334444444458aaaaaaaaaaaaa8889999999aaaaaa9943222233333344458aaaaaaaaa99a989a9999999aaaaa99984222222233333479aaaaaaaa8768755977866679a9a98998432222222233358aaaaaaaaa7427832753736639aa9877764332211122334799999999aa86379527636498299a9766544332221112224677777879aa9855765953746549999764223333332222234788788889aa995444786587668999975102333333333344379a9aaaaaaa99565567999999999975301223333333344314899aaaaaaa9989888899999987654110122333333334420135689aaaaaa99999999999754322211122233333333331000135689aaaa999999999984222221111222333333333100001233568aaaaaaaaaa9964222222121012333333333210000123333589aaaaaaaa74212222220220134333333331000001233333458aaaaaaa3111222222024002454444443100000123333312369aaaaa10012222110140013665555420000000233333111259aaaa000112111101410014777653101100002333231011279aaa000111111000330001467741002100001222221001139aaa000111111000141000135510012100001222221000118aaa0000111110000330000011001220000012222200000169aa0000111110000142000000001320000012221100000126890000011100000133000000003310000001211100012354360000001100000014200000014200000001111100016895120000001000000013300000024100000001111000005695110000000000000001420000133000000000110000002242110000000000000001330000132000000000110000000111220000000000000000241000221111000000000000000011560000000000000000143001222565322110000000000011550000000000000000024101210122333331000000000001110000000000000000012202200001244420000000000001110000000000000000001212000000011100000000000001110000000000000000000111000000000000000000000001120000000000000000000010000000000000000000000001480000000000000000000010000000000000000000000012890000000000000000000121000000000000000000001238990000000000000000000132000000000000000012233349992110000000000000000253011100000000000023334459992100000000000002889878aaa61000000000002344445999210000000000000299988898862000000000002344455999210000000000000285766688862000000011002344445999" data-colunas="48" data-linhas="60"><img src="img/cofundador-gabriel.webp" alt="Gabriel, cofundador e CTO da HeptaCore" width="320" height="400" loading="lazy"></div>
+        <figcaption><b>Gabriel</b><span class="t-nota">Cofundador e CTO</span></figcaption>
+      </figure>
+      <figure class="quem-faz__pessoa">
+        <div class="retrato" data-retrato="234555443222222233323578888889999999999863347888455677764222322233346888888899999999898853347888656788874223333345447888888898889999998753347888656677665322322344447887778888888899887644578888544444345432222232346763224676666886555445889998533333334532211222332111100112223675333336899998533443333321111235201011001100013477555545889888455554334432234565120002111000013477567657888888776654344554567732102012220000001476468878888888876433234677888621000013210000000365578888888889864233357899998320000013110000000156677889988899543334689999997101000210000000001235565678888889332323699999986002001523652100012123345677888888443333589999984000004a4499875331011223477888888944444348999997400135aa6479aa86521022223688999999435644479999864007aaaaa458aa88872113332579aa99aa557755578888755239aaaaaa9aaaaaa82125543579aa899755554334567777796965578aaaaaaaa9203455556888677433333232357888a88973312588755568313455665566554333433223446888a69a965546a8211346474455665555554255554325765888aa9aaaaaa9aa887547655455666554454466554334786788a98aaaaaa9aa9aaaa95a54555665445555665555457977887889aaaa99aa8aaaa88934445664445555555555334778998689aaaa88a99aaa98944444565444556545555542346899877aaaaa73548aaa985345445555544555455565445789987569aaaaa523aaaa9654554455554443345554455568998642499a999aa99aaa955555445566554332444346667899853007997666655599645554444555555443333345689999852003689977778997345555455443555554444322468999742011379988789873034555545422344555433101357888531001259aaaaa97211244555554332334455331134468886210011149aaaa821101344555554322334443433466677643000011034554110002334455553322344425a99888754433100001100000110002354445554322344436aaa8655444230000012111010000012455555555323344669755444444321000022100100000012344556555432223855444444444311100111101001100001324454456433211544444444554431001122201011100002424354444543210435665544554453002112220012000023434365555443102545666544554565311222200011110344544366556354423455566655555566442210001222224455555466666355444255566665555566554632222234225666555466666555444355566665555566544544443133456666555456666655445555556666566566645554453455566676666566655645555445555666666666655565553555566676667556555555554445555667666666665555555555556666666656555555555545555566666666665555554555556666666556555555555545555556666666665555565555556656666556555544555455455555666666665555555556556666666555555554555455455455666666665555555555555566666556554555555355454445666666665555555455555556665555554555455355545445666666665555655555555556665555555555555255544444556666566556655455555556655455444455555155444444555566555556555455555655665455444455555355444544455555555556655556555555655555544455554445445544455555555554555555555555554455444445544345444544456655555554555555555555554455444445534345455444566666665554555555555556655455444445433345455445566666565565655555555566665555444444242344455445566666555566655554555566655555454454241" data-colunas="48" data-linhas="60"><img src="img/cofundador-victor.webp" alt="Victor, cofundador e CMO da HeptaCore" width="320" height="400" loading="lazy"></div>
+        <figcaption><b>Victor</b><span class="t-nota">Cofundador e CMO</span></figcaption>
+      </figure>
+    </div>
+    <div class="quem-faz__texto" data-entra>
+      <p class="t-corpo">Numa operação offshore, um erro na escala deixa um navio esperando. Num hospital, uma amostra de sangue perdida obriga o paciente a coletar de novo. Nesses lugares, ninguém confia na memória das pessoas, porque <b>o sistema segura o erro antes que ele aconteça</b>.</p>
+      <p class="t-corpo">Percebemos que as mesmas soluções resolveriam problemas de clínicas, transportadoras e escritórios, mas elas só chegavam às grandes empresas. A HeptaCore existe para levar esse nível de tecnologia para quem cresce sem um time de TI.</p>
+    </div>
+  </div>
+</section>
+<!-- ===== fim da seção: quem-faz ===== -->
+
+<!-- ===== seção: para-quem ===== -->
+<section class="bloco secao para-quem" id="para-quem">
+  <span class="bloco__passa"></span>
+  <div class="titulo-bloco titulo-bloco--par" data-entra>
+    <div><span class="etiqueta">Para quem</span><h2 class="t-h2">Para empresas que cresceram mais rápido que o processo</h2></div>
+    <p class="t-sub">A sua equipe é boa no que faz, mas passa parte do dia em tarefas que um sistema faria sozinho.</p>
+  </div>
+  <ul class="para-quem__setores divisoes" role="list" data-cascata>
+    <li><span class="icone-quadrado"><svg class="icone" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-clinica"/></svg></span><p>Clínicas e consultórios que confirmam consulta um paciente por vez, pelo WhatsApp.</p></li>
+    <li><span class="icone-quadrado"><svg class="icone" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-caminhao"/></svg></span><p>Transportadoras e distribuidoras em que o cliente liga para saber onde está a entrega.</p></li>
+    <li><span class="icone-quadrado"><svg class="icone" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-escritorio"/></svg></span><p>Escritórios de contabilidade, advocacia e engenharia que juntam documento de cliente por e-mail, WhatsApp e pen drive.</p></li>
+    <li><span class="icone-quadrado"><svg class="icone" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-loja"/></svg></span><p>Lojas e prestadores de serviço em que o orçamento depende de uma planilha que só uma pessoa entende.</p></li>
+  </ul>
+  <p class="t-corpo para-quem__fecho" data-entra>Se o seu setor não está na lista, o diagnóstico mostra onde um sistema faz diferença na sua empresa.</p>
+</section>
+<!-- ===== fim da seção: para-quem ===== -->
+
+
+
+</div>
+
+<!-- ===== seção: manifesto ===== -->
+<section class="painel-cor tema-azul manifesto" id="manifesto">
+  <span class="planta-linhas" aria-hidden="true"></span>
+  <div class="manifesto__texto" data-entra>
+    <span class="etiqueta">Manifesto</span>
+    <h2 class="t-h2">Toda empresa merece um núcleo de tecnologia</h2>
+    <p>As grandes têm times inteiros para isso. As que estão crescendo têm o dono, uma planilha e um WhatsApp que não para.</p>
+    <p>A HeptaCore existe para mudar isso. Levamos IA, sistemas e automação, construídos com a experiência de operações onde errar não é opção, para empresas que querem crescer sem se afogar na operação.</p>
+    <p><b>Seis etapas. A sétima peça é a sua empresa. O núcleo se completa com você.</b></p>
+  </div>
+</section>
+<!-- ===== fim da seção: manifesto ===== -->
+
+<div class="planta">
+<!-- ===== seção: duvidas ===== -->
+<section class="bloco secao duvidas" id="duvidas">
+  <span class="bloco__passa"></span>
+  <div class="duvidas__grade">
+    <div class="coluna-presa duvidas__titulo"><span class="etiqueta">Dúvidas</span><h2 class="t-h2">Perguntas frequentes sobre sistemas e automação com IA</h2></div>
+    <div class="sanfona" data-sanfona>
+      <details class="sanfona__item"><summary class="sanfona__pergunta">O diagnóstico é gratuito mesmo? <span class="sanfona__sinal" aria-hidden="true"></span></summary><div class="sanfona__resposta" data-resposta><p>Sim. Você não paga pelo diagnóstico e recebe o plano por escrito, mesmo que decida não contratar.</p></div></details>
+      <details class="sanfona__item"><summary class="sanfona__pergunta">Quanto custa um sistema? <span class="sanfona__sinal" aria-hidden="true"></span></summary><div class="sanfona__resposta" data-resposta><p>O valor depende do processo que o sistema vai cobrir e de quantas ferramentas ele precisa ligar. Por isso, o valor sai depois do diagnóstico, com o escopo e o resultado combinados por escrito.</p></div></details>
+      <details class="sanfona__item"><summary class="sanfona__pergunta">Preciso trocar as ferramentas que já uso? <span class="sanfona__sinal" aria-hidden="true"></span></summary><div class="sanfona__resposta" data-resposta><p>Na maior parte dos projetos, não. A etapa de integração liga o sistema novo ao WhatsApp, ao Pix, à nota fiscal e ao sistema de gestão que a empresa já tem.</p></div></details>
+      <details class="sanfona__item"><summary class="sanfona__pergunta">A minha equipe não é de tecnologia. Ela vai conseguir usar? <span class="sanfona__sinal" aria-hidden="true"></span></summary><div class="sanfona__resposta" data-resposta><p>O sistema é desenhado a partir do jeito que a equipe já trabalha, e o treinamento faz parte do projeto. A equipe aprende com as tarefas do próprio dia a dia.</p></div></details>
+      <details class="sanfona__item"><summary class="sanfona__pergunta">A IA vai responder os meus clientes de um jeito estranho? <span class="sanfona__sinal" aria-hidden="true"></span></summary><div class="sanfona__resposta" data-resposta><p>A IA responde as perguntas de sempre com as informações que você aprovou. Quando o cliente pede uma pessoa, ou quando a pergunta sai do combinado, ela passa a conversa para alguém da equipe.</p></div></details>
+      <details class="sanfona__item"><summary class="sanfona__pergunta">Fico preso a vocês depois que o sistema estiver pronto? <span class="sanfona__sinal" aria-hidden="true"></span></summary><div class="sanfona__resposta" data-resposta><p>O acompanhamento é mensal e sem fidelidade, e o sistema e os dados são da sua empresa.</p></div></details>
+      <details class="sanfona__item"><summary class="sanfona__pergunta">A minha empresa é desorganizada demais para ter um sistema? <span class="sanfona__sinal" aria-hidden="true"></span></summary><div class="sanfona__resposta" data-resposta><p>O diagnóstico existe para isso. Antes de construir, desenhamos o processo como ele é hoje, e a organização costuma começar nesse desenho.</p></div></details>
+      <details class="sanfona__item"><summary class="sanfona__pergunta">Vocês atendem a minha cidade? <span class="sanfona__sinal" aria-hidden="true"></span></summary><div class="sanfona__resposta" data-resposta><p>Atendemos empresas de todo o Brasil, com as conversas e os treinamentos à distância.</p></div></details>
+    </div>
+  </div>
+</section>
+<!-- ===== fim da seção: duvidas ===== -->
+</div>
+
+<!-- ===== seção: chamada-final ===== -->
+<section class="painel-cor tema-azul chamada-final" id="chamada-final">
+  <span class="planta-linhas" aria-hidden="true"></span>
+  <div class="chamada-final__grade">
+    <div class="chamada-final__visual">
+      <div class="mosaico" data-mosaico data-forma="fluxo" data-semente="11"></div>
+      <div class="ui" role="img" aria-label="Painel da empresa: horário confirmado sozinho, orçamento enviado no mesmo dia e dois pedidos parados">
+        <div class="ui__topo" aria-hidden="true"><span class="icone-quadrado"><svg class="icone" viewBox="0 0 20 20"><use href="#i-painel"/></svg></span><span class="ui__nome">Painel da empresa</span><span class="ui__status">Hoje</span></div>
+        <div class="ui__lista" aria-hidden="true"><div><svg class="icone" viewBox="0 0 20 20"><use href="#i-check"/></svg>Horário confirmado sozinho<span>Agenda</span></div><div><svg class="icone" viewBox="0 0 20 20"><use href="#i-check"/></svg>Orçamento saiu no mesmo dia<span>Vendas</span></div><div><svg class="icone" viewBox="0 0 20 20"><use href="#i-relogio"/></svg>2 pedidos parados<span class="ui__alerta">Ver</span></div></div>
+      </div>
+    </div>
+    <div class="chamada-final__texto" data-entra>
+      <span class="etiqueta">Próximo passo</span>
+      <h2 class="t-h2">Agende o diagnóstico gratuito do processo da sua empresa</h2>
+      <p class="t-sub">Você sai da conversa com o mapa do seu processo e as três primeiras tarefas que um sistema pode fazer pela sua equipe.</p>
+      <p class="t-corpo">Com o sistema rodando, o horário se confirma sozinho, o orçamento sai no mesmo dia e o painel mostra o que está parado. Às 23h, o WhatsApp responde o cliente, e você não precisa estar nele.</p>
+      <p><a class="botao botao--principal" href="agendar.html" data-evento="destino" data-origem="chamada-final">Agendar meu diagnóstico gratuito</a></p>
+    </div>
+  </div>
+</section>
+<!-- ===== fim da seção: chamada-final ===== -->
+
 </main>
 
-<footer>© <span id="year">2026</span> HeptaCore</footer>
-
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const blks = document.querySelectorAll('.blk');
-    blks.forEach((b, i) => setTimeout(() => b.classList.add('in'), 300 + i * 220));
-    setTimeout(() => document.getElementById('mark').classList.add('built'), 300 + blks.length * 220 + 500);
-  }
-</script>
+<!-- ===== seção: rodape ===== -->
+<div class="planta">
+<footer class="bloco rodape-colunas" id="rodape">
+  <span class="bloco__passa"></span>
+  <div class="rodape-colunas__grade">
+    <div class="rodape-colunas__marca">
+      <a class="rodape-colunas__logo" href="#hero" aria-label="HeptaCore (voltar ao início)"><img src="img/logo-azul.svg" alt="" width="142" height="24"></a>
+      <p class="rodape-colunas__frase">O núcleo se completa com você.</p>
+      <ul class="rodape-colunas__contatos" role="list">
+        <li><svg class="icone" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-email"/></svg><span>[FALTA: e-mail]</span></li>
+        <li><svg class="icone" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>[FALTA: WhatsApp]</span></li>
+      </ul>
+    </div>
+    <nav class="rodape-colunas__coluna" aria-labelledby="rodape-pagina">
+      <p class="rodape-colunas__titulo" id="rodape-pagina">Página</p>
+      <ul class="rodape-colunas__links" role="list">
+        <li><a href="#o-que-fazemos">O que fazemos</a></li>
+        <li><a href="#metodo">Método Hepta</a></li>
+        <li><a href="#quem-faz">Quem faz</a></li>
+        <li><a href="#duvidas">Dúvidas</a></li>
+      </ul>
+    </nav>
+    <nav class="rodape-colunas__coluna" aria-labelledby="rodape-acao">
+      <p class="rodape-colunas__titulo" id="rodape-acao">Diagnóstico</p>
+      <ul class="rodape-colunas__links" role="list">
+        <li><a href="agendar.html" data-evento="destino" data-origem="rodape">Agendar meu diagnóstico gratuito</a></li>
+        <li><span>Atendemos todo o Brasil</span></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="rodape-colunas__legal"><span>© 2026 HeptaCore · [FALTA: CNPJ]</span><span class="rodape-colunas__politicas">[FALTA: link da política de privacidade]</span></div>
+</footer>
+</div>
+<!-- ===== fim da seção: rodape ===== -->
 </body>
 </html>

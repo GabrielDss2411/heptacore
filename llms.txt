@@ -1,0 +1,42 @@
+# HeptaCore
+
+> Sistemas, sites e automação com IA criados a partir do processo da empresa. A HeptaCore atende empresas pequenas e médias de todo o Brasil e começa por um diagnóstico gratuito.
+
+## O que a HeptaCore faz
+
+Primeiro a HeptaCore entende como a empresa vende e atende. Depois cria o sistema, o site e a automação que tiram o retrabalho da equipe, sem obrigar ninguém a mudar o jeito de trabalhar.
+
+Para vender:
+- Site e funil de vendas: o cliente encontra a empresa no Google, entende a oferta e pede o orçamento sem esperar alguém responder.
+- Atendimento no WhatsApp com IA: as perguntas de sempre, como horário, preço, endereço e status do pedido, têm resposta na hora, e uma pessoa da equipe entra quando o cliente precisa.
+- Acompanhamento das propostas: o orçamento enviado tem lembrete, e o cliente que sumiu recebe um contato no dia certo.
+
+Para operar:
+- Sistema sob medida: o pedido, a agenda, o estoque ou a ordem de serviço ficam num lugar só, do jeito que a equipe já trabalha.
+- Painel da empresa: o dono vê o que entrou, o que está parado e o que saiu, sem montar planilha.
+- Automação das tarefas repetidas: a confirmação de horário, a cobrança, o documento e o aviso ao cliente saem sozinhos.
+- Integração: o sistema conversa com o que a empresa já usa, como o WhatsApp, o Pix, a nota fiscal e o sistema de gestão.
+
+## O Método Hepta
+
+Todo projeto passa por seis etapas: Diagnóstico, Desenho, Construção, Integração, Treinamento e Acompanhamento. Hepta quer dizer sete, e o H da marca tem seis peças, uma para cada etapa. A sétima peça é a empresa do cliente, porque o sistema só funciona quando se encaixa no jeito que ela trabalha.
+
+## Quem faz
+
+A HeptaCore nasceu em operações onde um erro atrasa um navio: os cofundadores, Gabriel (CTO) e Victor (CMO), criam automação e IA para operações offshore, de logística e hospitalares, e trouxeram esse cuidado para empresas que não têm um time de TI.
+
+## Para quem
+
+Empresas que cresceram mais rápido que o processo: clínicas e consultórios, transportadoras e distribuidoras, escritórios de contabilidade, advocacia e engenharia, lojas e prestadores de serviço.
+
+## Perguntas frequentes
+
+- O diagnóstico é gratuito? Sim. A empresa não paga pelo diagnóstico e recebe o plano por escrito, mesmo que decida não contratar.
+- Quanto custa um sistema? O valor depende do processo que o sistema vai cobrir e de quantas ferramentas ele precisa ligar. Ele sai depois do diagnóstico, com o escopo e o resultado combinados por escrito.
+- Preciso trocar as ferramentas que já uso? Na maior parte dos projetos, não. A integração liga o sistema novo ao WhatsApp, ao Pix, à nota fiscal e ao sistema de gestão que a empresa já tem.
+- A equipe vai conseguir usar? O sistema é desenhado a partir do jeito que a equipe já trabalha, e o treinamento faz parte do projeto.
+- Vocês atendem a minha cidade? A HeptaCore atende empresas de todo o Brasil, com as conversas e os treinamentos à distância.
+
+## Contato
+
+- Agendar o diagnóstico gratuito: agendar.html

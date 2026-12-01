@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agendar o diagnóstico gratuito | HeptaCore</title>
+<meta name="description" content="Conte como a sua empresa funciona hoje e agende o diagnóstico gratuito da HeptaCore. Leva uns 3 minutos.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#F7FBFF">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/space-grotesk-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script data-atrasar data-src="js/bibliotecas.js"></script>
+<script data-atrasar data-src="script.js"></script>
+<!-- rastreamento: o código do Google Tag Manager entra aqui, na etapa 6, preso ao consentimento (skills/lgpd.md) -->
+<script>
+/* ===== carregador dos scripts ===== */
+// Todo JavaScript carrega depois da primeira interação (toque, clique, tecla, roda ou movimento do
+// mouse), na ordem da página, para não pesar na carga. O arquivo atrasado leva data-atrasar e data-src
+// no lugar do src, e o código escrito na página leva data-atrasar e type="text/atrasado". O que fica
+// fora do atraso entra do jeito normal e leva data-fora-do-atraso.
+(() => {
+  const html = document.documentElement;
+  // A classe js liga o estado inicial dos efeitos. Com o script.js atrasado, ela entra só quando ele
+  // roda, e a página aparece pronta até a primeira interação.
+  if (!document.querySelector('script[data-atrasar][data-src$="script.js"]')) html.classList.add('js');
+
+  const INTERACOES = ['pointerdown', 'keydown', 'touchstart', 'wheel', 'mousemove'];
+  let pronto = false;
+  const pendentes = [];
+  const carregar = () => {
+    INTERACOES.forEach((ev) => removeEventListener(ev, carregar, { passive: true }));
+    if (window.CriativiaAtrasado) return;
+    window.CriativiaAtrasado = true;
+    window.CriativiaInteracao = performance.now();
+    const fila = [...document.querySelectorAll('script[data-atrasar]')];
+    const proximo = () => {
+      const original = fila.shift();
+      if (!original) {
+        pronto = true;
+        pendentes.splice(0).forEach((el) => (el.tagName === 'FORM' ? el.requestSubmit() : el.click()));
+        return;
+      }
+      const novo = document.createElement('script');
+      novo.setAttribute('data-depois', '');
+      if (original.dataset.src) {
+        novo.src = original.dataset.src;
+        novo.onload = novo.onerror = proximo;
+        original.after(novo);
+      } else {
+        novo.textContent = original.textContent;
+        original.after(novo);
+        proximo();
+      }
+    };
+    proximo();
+  };
+  INTERACOES.forEach((ev) => addEventListener(ev, carregar, { passive: true }));
+
+  // Um clique num botão rastreado ou um envio de formulário antes de os scripts chegarem espera por
+  // eles e acontece logo depois, com o destino, a campanha e o evento. O clique também conta como
+  // interação, para quem navega pelo leitor de tela.
+  const segurar = (ev) => {
+    if (pronto) return;
+    const alvo = ev.type === 'submit' ? ev.target : ev.target.closest && ev.target.closest('[data-evento]');
+    if (!alvo) return;
+    ev.preventDefault();
+    if (!pendentes.includes(alvo)) pendentes.push(alvo);
+    carregar();
+  };
+  addEventListener('click', segurar, true);
+  addEventListener('submit', segurar, true);
+})();
+/* ===== fim do carregador dos scripts ===== */
+</script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  
+  
+  <symbol id="i-whatsapp" viewBox="0 0 20 20"><path d="M3 3h14v11H8l-4 3.5V14H3z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 8.5h6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-planilha" viewBox="0 0 20 20"><path d="M3 3h14v14H3zM3 8h14M3 12.5h14M8 3v14" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-site" viewBox="0 0 20 20"><path d="M2 3.5h16v13H2zM2 7.5h16M5 5.5h1M8 5.5h1" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-funil" viewBox="0 0 20 20"><path d="M2.5 3.5h15l-5.5 7v6l-4-2v-4z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-busca" viewBox="0 0 20 20"><path d="M8.5 14.5a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM13 13l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-agenda" viewBox="0 0 20 20"><path d="M3 4.5h14v12.5H3zM3 8.5h14M7 2.5v4M13 2.5v4M7 12h2v2H7z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-pix" viewBox="0 0 20 20"><path d="M10 2.5l7.5 7.5-7.5 7.5L2.5 10zM6.5 10h7" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-nota" viewBox="0 0 20 20"><path d="M4.5 2.5h7.5l3.5 3.5v11.5h-11zM12 2.5v3.5h3.5M7.5 10h5M7.5 13h5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-painel" viewBox="0 0 20 20"><path d="M3 3h14v14H3zM6.5 14v-3M10 14V7M13.5 14V9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-automacao" viewBox="0 0 20 20"><path d="M16 9a6 6 0 0 0-11-2.5M4 11a6 6 0 0 0 11 2.5M5 3v3.5h3.5M15 17v-3.5h-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-integracao" viewBox="0 0 20 20"><path d="M2.5 6.5h5v5h-5zM12.5 8.5h5v5h-5zM7.5 9h2.5v2h2.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-ia" viewBox="0 0 20 20"><path d="M5.5 5.5h9v9h-9zM8.5 8.5h3v3h-3zM8 2.5v3M12 2.5v3M8 14.5v3M12 14.5v3M2.5 8h3M2.5 12h3M14.5 8h3M14.5 12h3" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-pessoa" viewBox="0 0 20 20"><path d="M7 3h6v6H7zM3.5 17.5v-3.5h13v3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  
+  <symbol id="i-clinica" viewBox="0 0 20 20"><path d="M7.5 2.5h5v5h5v5h-5v5h-5v-5h-5v-5h5z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-caminhao" viewBox="0 0 20 20"><path d="M1.5 4.5h10v9h-10zM11.5 7.5h4l3 3v3h-7M5 16.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM14.5 16.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-escritorio" viewBox="0 0 20 20"><path d="M2.5 6h15v11h-15zM7 6V3h6v3M2.5 10.5h15M9 9.5h2v2H9z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-loja" viewBox="0 0 20 20"><path d="M3 8v9h14V8M2 3.5h16L17 8H3zM8 17v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  
+  <symbol id="i-email" viewBox="0 0 20 20"><path d="M2.5 4.5h15v11h-15zM2.5 5l7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 20 20"><path d="M10 17.5a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zM10 5.5V10h3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  
+  <symbol id="i-seta" viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="M3.5 10.5l4 4 9-9" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 20 20"><path d="M10 3.5v13M3.5 10h13" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-menos" viewBox="0 0 20 20"><path d="M3.5 10h13" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-fechar" viewBox="0 0 20 20"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+</svg>
+<main>
+<!-- ===== seção: agendar ===== -->
+<div class="nevoa-topo">
+<div class="planta">
+<section class="bloco secao agendar" id="agendar">
+  <span class="bloco__passa"></span>
+  <a class="agendar__logo" href="index.html" aria-label="HeptaCore (voltar para a página inicial)"><img src="img/logo-azul.svg" alt="HeptaCore" width="142" height="24"></a>
+  <div class="agendar__grade">
+    <div class="agendar__texto">
+      <span class="etiqueta">Diagnóstico gratuito</span>
+      <h1 class="t-h2">Conte como a sua empresa funciona hoje</h1>
+      <p class="t-sub">Com as suas respostas, chegamos à conversa sabendo por onde começar. Leva uns 3 minutos.</p>
+      <a class="botao botao--link" href="index.html"><svg class="icone icone--pequeno agendar__volta" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-seta"/></svg>Voltar para a página</a>
+    </div>
+    <div class="agendar__caixa">
+      <form class="form-valida agendar__form" data-form data-form-valida data-origem="agendar" novalidate>
+        <div class="form-valida__campo"><label for="ag-nome">Seu nome</label><input id="ag-nome" name="nome" type="text" autocomplete="name" required minlength="2" data-form-valida-vazio="Escreva o seu nome."></div>
+        <div class="form-valida__campo"><label for="ag-whatsapp">WhatsApp com DDD</label><input id="ag-whatsapp" name="whatsapp" type="tel" autocomplete="tel-national" inputmode="tel" required pattern="(\+?55 ?)?\(?[1-9][0-9]\)? ?9?[0-9]{4}(-| )?[0-9]{4}" placeholder="(11) 90000-0000" data-form-valida-vazio="Escreva o seu WhatsApp com o DDD." data-form-valida-formato="Confira o número: o DDD e os 8 ou 9 dígitos."></div>
+        <div class="form-valida__campo"><label for="ag-email">Seu e-mail</label><input id="ag-email" name="email" type="email" autocomplete="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" data-form-valida-vazio="Escreva o seu e-mail." data-form-valida-formato="Confira o e-mail: falta o @ ou o domínio."></div>
+        <div class="form-valida__campo"><label for="ag-empresa">Nome da empresa</label><input id="ag-empresa" name="empresa" type="text" autocomplete="organization" required minlength="2" data-form-valida-vazio="Escreva o nome da empresa."></div>
+        <div class="form-valida__campo"><label for="ag-setor">Setor da empresa</label><input id="ag-setor" name="setor" type="text" required minlength="2" placeholder="Clínica, transportadora, escritório…" data-form-valida-vazio="Escreva o setor da empresa."></div>
+        <div class="form-valida__campo"><label for="ag-equipe">Pessoas na equipe</label><select id="ag-equipe" name="equipe" required data-form-valida-vazio="Escolha o tamanho da equipe."><option value="">Escolha</option><option>Só eu</option><option>2 a 5</option><option>6 a 20</option><option>21 a 50</option><option>Mais de 50</option></select></div>
+        <div class="form-valida__campo agendar__largo"><label for="ag-tempo">O que mais toma o tempo da sua equipe hoje</label><textarea id="ag-tempo" name="tempo" rows="4" required minlength="10" data-form-valida-vazio="Conte o que mais toma o tempo da equipe." data-form-valida-curto="Conte um pouco mais, em uma ou duas frases."></textarea></div>
+        <fieldset class="agendar__largo agendar__usa"><legend>O que a empresa já usa, opcional</legend>
+          <div class="agendar__opcoes">
+            <label class="opcao"><input type="checkbox" name="usa" value="WhatsApp">WhatsApp</label>
+            <label class="opcao"><input type="checkbox" name="usa" value="Planilha">Planilha</label>
+            <label class="opcao"><input type="checkbox" name="usa" value="Sistema de gestão">Sistema de gestão</label>
+            <label class="opcao"><input type="checkbox" name="usa" value="Site">Site</label>
+            <label class="opcao"><input type="checkbox" name="usa" value="CRM">CRM</label>
+            <label class="opcao"><input type="checkbox" name="usa" value="Outro">Outro</label>
+          </div>
+        </fieldset>
+        <div class="agendar__largo agendar__enviar">
+          <button class="botao botao--principal" type="submit">Quero meu diagnóstico gratuito</button>
+          <p class="t-nota">Usamos esses dados só para agendar e preparar o seu diagnóstico. [FALTA: link da política de privacidade, feito com a skills/lgpd.md]</p>
+          <p class="t-nota agendar__erro" data-form-erro hidden role="alert">Não conseguimos enviar agora. Tente de novo em alguns segundos.</p>
+        </div>
+      </form>
+      <div class="agendar__sucesso" data-form-sucesso hidden tabindex="-1" role="status">
+        <span class="icone-quadrado"><svg class="icone" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <p class="t-h3">Recebemos as suas respostas.</p>
+        <p class="t-corpo">Em até [FALTA: prazo de contato] falamos com você pelo WhatsApp para marcar o horário da conversa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+<!-- ===== fim da seção: agendar ===== -->
+</main>
+</body>
+</html>
