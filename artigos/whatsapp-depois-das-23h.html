@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Por que o dono ainda responde o WhatsApp às 23h | HeptaCore</title>
+<meta name="description" content="Quando o processo da empresa mora no celular do dono, cada cliente novo vira mais uma conversa à noite. Veja como um sistema resolve isso sem trocar de ferramenta.">
+<!-- noindex até o usuário aprovar o texto; depois, troque por index, follow e preencha o canonical -->
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Por que o dono da empresa ainda responde o WhatsApp às 23h">
+<meta property="article:published_time" content="2026-12-01">
+<meta name="theme-color" content="#F7FBFF">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fontes/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fontes/space-grotesk-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fontes/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<!-- Fora do atraso (decisão do usuário): o mosaico e os retratos em mosaico -->
+<script src="../js/mosaico.js" defer data-fora-do-atraso></script>
+<script data-atrasar data-src="../script.js"></script>
+<!-- rastreamento: o código do Google Tag Manager entra aqui, na etapa 6, preso ao consentimento (skills/lgpd.md) -->
+<script>
+/* ===== carregador dos scripts ===== */
+// Todo JavaScript carrega depois da primeira interação (toque, clique, tecla, roda ou movimento do
+// mouse), na ordem da página, para não pesar na carga. O arquivo atrasado leva data-atrasar e data-src
+// no lugar do src, e o código escrito na página leva data-atrasar e type="text/atrasado". O que fica
+// fora do atraso entra do jeito normal e leva data-fora-do-atraso.
+(() => {
+  const html = document.documentElement;
+  // A classe js liga o estado inicial dos efeitos. Com o script.js atrasado, ela entra só quando ele
+  // roda, e a página aparece pronta até a primeira interação.
+  if (!document.querySelector('script[data-atrasar][data-src$="script.js"]')) html.classList.add('js');
+
+  const INTERACOES = ['pointerdown', 'keydown', 'touchstart', 'wheel', 'mousemove'];
+  let pronto = false;
+  const pendentes = [];
+  const carregar = () => {
+    INTERACOES.forEach((ev) => removeEventListener(ev, carregar, { passive: true }));
+    if (window.CriativiaAtrasado) return;
+    window.CriativiaAtrasado = true;
+    window.CriativiaInteracao = performance.now();
+    const fila = [...document.querySelectorAll('script[data-atrasar]')];
+    const proximo = () => {
+      const original = fila.shift();
+      if (!original) {
+        pronto = true;
+        pendentes.splice(0).forEach((el) => (el.tagName === 'FORM' ? el.requestSubmit() : el.click()));
+        return;
+      }
+      const novo = document.createElement('script');
+      novo.setAttribute('data-depois', '');
+      if (original.dataset.src) {
+        novo.src = original.dataset.src;
+        novo.onload = novo.onerror = proximo;
+        original.after(novo);
+      } else {
+        novo.textContent = original.textContent;
+        original.after(novo);
+        proximo();
+      }
+    };
+    proximo();
+  };
+  INTERACOES.forEach((ev) => addEventListener(ev, carregar, { passive: true }));
+
+  // Um clique num botão rastreado ou um envio de formulário antes de os scripts chegarem espera por
+  // eles e acontece logo depois, com o destino, a campanha e o evento. O clique também conta como
+  // interação, para quem navega pelo leitor de tela.
+  const segurar = (ev) => {
+    if (pronto) return;
+    const alvo = ev.type === 'submit' ? ev.target : ev.target.closest && ev.target.closest('[data-evento]');
+    if (!alvo) return;
+    ev.preventDefault();
+    if (!pendentes.includes(alvo)) pendentes.push(alvo);
+    carregar();
+  };
+  addEventListener('click', segurar, true);
+  addEventListener('submit', segurar, true);
+})();
+/* ===== fim do carregador dos scripts ===== */
+</script>
+</head>
+<body class="pagina-artigo">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  
+  
+  <symbol id="i-whatsapp" viewBox="0 0 20 20"><path d="M3 3h14v11H8l-4 3.5V14H3z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 8.5h6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-planilha" viewBox="0 0 20 20"><path d="M3 3h14v14H3zM3 8h14M3 12.5h14M8 3v14" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-site" viewBox="0 0 20 20"><path d="M2 3.5h16v13H2zM2 7.5h16M5 5.5h1M8 5.5h1" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-funil" viewBox="0 0 20 20"><path d="M2.5 3.5h15l-5.5 7v6l-4-2v-4z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-busca" viewBox="0 0 20 20"><path d="M8.5 14.5a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM13 13l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-agenda" viewBox="0 0 20 20"><path d="M3 4.5h14v12.5H3zM3 8.5h14M7 2.5v4M13 2.5v4M7 12h2v2H7z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-pix" viewBox="0 0 20 20"><path d="M10 2.5l7.5 7.5-7.5 7.5L2.5 10zM6.5 10h7" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-nota" viewBox="0 0 20 20"><path d="M4.5 2.5h7.5l3.5 3.5v11.5h-11zM12 2.5v3.5h3.5M7.5 10h5M7.5 13h5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-painel" viewBox="0 0 20 20"><path d="M3 3h14v14H3zM6.5 14v-3M10 14V7M13.5 14V9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-automacao" viewBox="0 0 20 20"><path d="M16 9a6 6 0 0 0-11-2.5M4 11a6 6 0 0 0 11 2.5M5 3v3.5h3.5M15 17v-3.5h-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-integracao" viewBox="0 0 20 20"><path d="M2.5 6.5h5v5h-5zM12.5 8.5h5v5h-5zM7.5 9h2.5v2h2.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-ia" viewBox="0 0 20 20"><path d="M5.5 5.5h9v9h-9zM8.5 8.5h3v3h-3zM8 2.5v3M12 2.5v3M8 14.5v3M12 14.5v3M2.5 8h3M2.5 12h3M14.5 8h3M14.5 12h3" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-pessoa" viewBox="0 0 20 20"><path d="M7 3h6v6H7zM3.5 17.5v-3.5h13v3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  
+  <symbol id="i-clinica" viewBox="0 0 20 20"><path d="M7.5 2.5h5v5h5v5h-5v5h-5v-5h-5v-5h5z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-caminhao" viewBox="0 0 20 20"><path d="M1.5 4.5h10v9h-10zM11.5 7.5h4l3 3v3h-7M5 16.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM14.5 16.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-escritorio" viewBox="0 0 20 20"><path d="M2.5 6h15v11h-15zM7 6V3h6v3M2.5 10.5h15M9 9.5h2v2H9z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-loja" viewBox="0 0 20 20"><path d="M3 8v9h14V8M2 3.5h16L17 8H3zM8 17v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  
+  <symbol id="i-email" viewBox="0 0 20 20"><path d="M2.5 4.5h15v11h-15zM2.5 5l7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 20 20"><path d="M10 17.5a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zM10 5.5V10h3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  
+  <symbol id="i-seta" viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="M3.5 10.5l4 4 9-9" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 20 20"><path d="M10 3.5v13M3.5 10h13" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-menos" viewBox="0 0 20 20"><path d="M3.5 10h13" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-fechar" viewBox="0 0 20 20"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+</svg>
+<!-- ===== seção: artigo ===== -->
+<!-- Modelo de advertorial da HeptaCore. Cada bloco leva o papel dele num comentário. O guia está em artigos/COMO-ESCREVER.md. -->
+<p class="artigo-aviso">Conteúdo da HeptaCore</p>
+
+<div class="planta">
+<header class="bloco artigo-topo">
+  <span class="bloco__passa"></span>
+  <a class="artigo-topo__logo" href="../index.html" aria-label="HeptaCore (ir para a página inicial)"><img src="../img/logo-azul.svg" alt="HeptaCore" width="142" height="24"></a>
+  <a class="botao botao--principal" href="../agendar.html" data-evento="destino" data-origem="artigo-topo">Agendar diagnóstico</a>
+</header>
+</div>
+
+<main>
+<div class="planta">
+<article class="bloco artigo" id="artigo">
+  <span class="bloco__passa"></span>
+
+  <!-- 1 · a abertura: a etiqueta, a data, o título, o subtítulo e o autor -->
+  <div class="artigo__coluna artigo__abertura">
+    <p class="artigo__meta"><span class="etiqueta">Gestão · Automação</span><span class="artigo__data"><time datetime="2026-12-01">1 de dezembro de 2026</time> · 6 min de leitura</span></p>
+    <h1 class="artigo__titulo">Por que o dono da empresa ainda responde o WhatsApp às 23h, e como sair disso <span class="destaque">sem trocar de ferramenta</span></h1>
+    <p class="artigo__deck">Quando o processo da empresa mora no celular do dono, cada cliente novo vira mais uma conversa para ele responder à noite.</p>
+    <div class="artigo__autor">
+      <span class="artigo__autor-marca" aria-hidden="true"><img src="../img/favicon.svg" alt="" width="24" height="24"></span>
+      <p><b>Por Victor</b><span>Cofundador e CMO da HeptaCore</span></p>
+    </div>
+  </div>
+
+  <!-- 2 · a imagem de abertura: o card de interface sobre o mosaico, mais largo que a coluna -->
+  <figure class="artigo__visual">
+    <div class="mosaico" data-mosaico data-anima data-estilo="caracteres" data-forma="fluxo" data-semente="7"></div>
+    <div class="ui" role="img" aria-label="Conversa no WhatsApp às 23h12: um cliente pergunta se ainda dá para pedir o orçamento hoje e recebe a resposta automática com o link do orçamento">
+      <div class="ui__topo" aria-hidden="true"><span class="icone-quadrado"><svg class="icone" viewBox="0 0 20 20"><use href="#i-whatsapp"/></svg></span><span class="ui__nome">Atendimento · WhatsApp</span><span class="ui__status">IA ativa</span></div>
+      <div class="ui__corpo mensagens" aria-hidden="true">
+        <div class="mensagens__msg" data-mensagem="recebida"><p class="mensagens__balao">Boa noite! Ainda dá para pedir o orçamento hoje?<span class="mensagens__hora">23:12</span></p></div>
+        <div class="mensagens__msg" data-mensagem="enviada"><p class="mensagens__balao">Dá sim. Me conta o que você precisa, e o orçamento sai por aqui em poucos minutos.<span class="mensagens__hora">23:12</span></p></div>
+      </div>
+      <div class="ui__rodape" aria-hidden="true"><svg class="icone" viewBox="0 0 20 20"><use href="#i-check"/></svg><span><b>Respondido sozinho</b> · o dono está dormindo</span></div>
+    </div>
+    <figcaption class="artigo__legenda">A mesma conversa das 23h, respondida pelo sistema, com o pedido já anotado para a equipe de manhã.</figcaption>
+  </figure>
+
+  <div class="artigo__coluna artigo__texto">
+
+    <!-- 3 · a cena: o problema contado na segunda pessoa, em parágrafos curtos -->
+    <p>São 23h12. A casa já está quieta, e você está no sofá com o celular na mão.</p>
+    <p>Chegou mais uma mensagem: um cliente quer saber se ainda dá para pedir o orçamento hoje. Você sabe que, se deixar para amanhã, <b>ele pede para o concorrente que responder primeiro.</b></p>
+    <p>Então você responde. E já que abriu o WhatsApp, aproveita para olhar a planilha dos preços, que só você sabe atualizar, e para lembrar de cobrar aquele pedido que ficou parado desde segunda.</p>
+    <p>A empresa cresceu, a equipe é boa no que faz, e mesmo assim tudo continua passando por você. A conta é simples: quanto mais clientes chegam, mais noites você passa no celular.</p>
+
+    <!-- 4 · o reconhecimento e a primeira chamada (perto de um terço da página), como um parágrafo com o link -->
+    <aside class="artigo__chamada-texto">
+      <p><b>Se você se reconheceu nessa cena,</b> o que falta é tirar o processo da sua cabeça e do seu celular e colocar num sistema que trabalha à noite por você. <a href="../agendar.html" data-evento="destino" data-origem="artigo-meio">Veja como funciona o diagnóstico gratuito da HeptaCore</a>.</p>
+    </aside>
+
+    <!-- 5 · o que já foi tentado: a lista das saídas que não resolveram -->
+    <h2 class="artigo__h2">O que a maioria dos donos já tentou</h2>
+    <p>Quase todo dono de empresa nessa situação já tentou alguma saída. As mais comuns são estas:</p>
+    <ul class="artigo__lista">
+      <li><b>Contratar mais uma pessoa para o atendimento.</b> Ela ajuda, mas aprende o processo com você, e as dúvidas continuam chegando no seu celular.</li>
+      <li><b>Assinar um robô pronto de WhatsApp.</b> Ele responde o básico, só que você fica sozinho para configurar, e o robô não sabe nada do jeito que a sua empresa trabalha.</li>
+      <li><b>Organizar uma planilha melhor.</b> Ela fica bonita por duas semanas, até alguém esquecer de atualizar.</li>
+      <li><b>Trocar tudo por um aplicativo pronto.</b> A equipe precisa mudar o jeito de trabalhar para caber no aplicativo, e metade volta para o WhatsApp.</li>
+    </ul>
+    <p>Todas essas saídas mexem na ferramenta. Nenhuma delas começa pelo processo, que é onde o retrabalho nasce.</p>
+
+    <!-- 6 · a citação: a virada do texto, em destaque -->
+    <blockquote class="artigo__citacao"><p>Um bom sistema é desenhado a partir do jeito que a sua equipe já trabalha, e por isso ela usa no dia seguinte.</p></blockquote>
+
+    <!-- 7 · o mecanismo: o que muda, com a comparação lado a lado -->
+    <h2 class="artigo__h2">O que muda quando o processo vira sistema</h2>
+    <p>A HeptaCore cria sistemas, sites e automação com IA a partir do processo que a empresa já tem. Primeiro a gente entende como a sua empresa vende e atende. Depois constrói o que tira o retrabalho da equipe, ligado às ferramentas que vocês já usam, como o WhatsApp, o Pix, a nota fiscal e o sistema de gestão.</p>
+    <p>Na prática, as tarefas que hoje dependem de você passam a acontecer sozinhas:</p>
+    <div class="artigo__tabela" role="region" aria-label="Comparação entre hoje e com o sistema" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">A tarefa</th><th scope="col">Hoje</th><th scope="col">Com o sistema</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Responder o cliente</th><td>Você, no celular, a qualquer hora</td><td>A IA responde as perguntas de sempre, e uma pessoa entra quando precisa</td></tr>
+          <tr><th scope="row">Fazer o orçamento</th><td>Depende da planilha que só você atualiza</td><td>Sai do sistema, com o preço atualizado</td></tr>
+          <tr><th scope="row">Confirmar o horário</th><td>Um cliente por vez, pelo WhatsApp</td><td>A confirmação sai sozinha um dia antes</td></tr>
+          <tr><th scope="row">Saber o que está parado</th><td>Na reunião de segunda</td><td>No painel, a qualquer momento</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 8 · o dado com fonte: a prova que vem de fora, com a nota no fim da página -->
+    <div class="artigo__dado">
+      <p class="artigo__dado-numero">51%</p>
+      <p>dos pequenos negócios do Brasil já usavam IA em 2025, mas o uso mais comum era criar imagens e textos para as redes, e não organizar a operação.<sup><a href="#fonte-1" id="nota-1" aria-label="Fonte 1">1</a></sup> A IA já chegou nas empresas. O que falta é ela trabalhar no atendimento, no orçamento e na agenda.</p>
+    </div>
+
+    <!-- 9 · a grade do que a HeptaCore faz: os benefícios para escanear -->
+    <h2 class="artigo__h2">O que a HeptaCore constrói para a sua empresa</h2>
+    <ul class="artigo__servicos" role="list">
+      <li><span class="icone-quadrado"><svg class="icone" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-whatsapp"/></svg></span><b>Atendimento com IA</b><span>As perguntas de sempre têm resposta na hora, no WhatsApp.</span></li>
+      <li><span class="icone-quadrado"><svg class="icone" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-site"/></svg></span><b>Site e funil de vendas</b><span>O cliente acha a sua empresa e pede o orçamento sem esperar.</span></li>
+      <li><span class="icone-quadrado"><svg class="icone" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-ia"/></svg></span><b>Sistema sob medida</b><span>O pedido, a agenda ou o estoque num lugar só, do jeito da equipe.</span></li>
+      <li><span class="icone-quadrado"><svg class="icone" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-painel"/></svg></span><b>Painel da empresa</b><span>O que entrou, o que está parado e o que saiu, sem planilha.</span></li>
+      <li><span class="icone-quadrado"><svg class="icone" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-automacao"/></svg></span><b>Tarefas no automático</b><span>A confirmação, a cobrança e o aviso ao cliente saem sozinhos.</span></li>
+      <li><span class="icone-quadrado"><svg class="icone" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-integracao"/></svg></span><b>Integração</b><span>Ligado ao WhatsApp, ao Pix, à nota fiscal e ao sistema de gestão.</span></li>
+    </ul>
+    <p class="artigo__botao"><a class="botao botao--principal" href="../agendar.html" data-evento="destino" data-origem="artigo-servicos">Quero ver isso na minha empresa</a></p>
+
+    <!-- 10 · como funciona: as etapas, para tirar o medo do "projeto de tecnologia" -->
+    <h2 class="artigo__h2">Como funciona, do primeiro dia ao sistema rodando</h2>
+    <p>Todo projeto passa por seis etapas, e você acompanha cada uma:</p>
+    <ol class="artigo__etapas">
+      <li><b>Diagnóstico.</b> Entendemos como a sua empresa vende e atende antes de propor qualquer sistema.</li>
+      <li><b>Desenho.</b> Definimos o que o sistema vai fazer e o resultado que ele precisa entregar.</li>
+      <li><b>Construção.</b> Desenvolvemos o sistema, o site ou a automação, com entregas que você acompanha.</li>
+      <li><b>Integração.</b> Ligamos tudo às ferramentas que a empresa já usa.</li>
+      <li><b>Treinamento.</b> A equipe aprende a usar com as tarefas do próprio dia a dia.</li>
+      <li><b>Acompanhamento.</b> Medimos se funcionou e ajustamos quando a empresa muda.</li>
+    </ol>
+
+    <!-- 11 · quem está por trás: a origem da marca, com os retratos em mosaico -->
+    <h2 class="artigo__h2">Quem está por trás da HeptaCore</h2>
+    <div class="artigo__fundadores">
+      <figure><div class="retrato" data-estilo="caracteres" data-retrato="44444444444444444444444445455555555555555555555555555555555555555555555555555555555555444444444444444444444444444445555555555555555555555555566666666566666555555555555555555555555555554444444444444444444444455555555555555555555555566666666666666666666666666655555555555555555555555444444444444444444445555555555555555555555666666666666667776666666666666666665555555555555555555555444444444444444444555555555555555566666666666777887776666766677776666666666666565555555555555555544444444444444555555555555556666666666667777542211100101101123355677766666666666666655555555555554444444444555555555555556666666666666676420011101111010112111111035467666666666666665555555555555544444445555555555555566666666666667741101111011111111000011111011004766666666666666555555555555544444555555555555556666666666666775000101100110111011100100000000002476666666666666655555555555544555555555555555666666666666677720111101012102000000000013465332000057666666666666655555555555555455555555555566666666666666775211001010100011010145678aaaaaaaaaa81157666666666666655555555555555555555555566666666666666677751000000001100100102678889999aaaaaaaaa0477777777666666666665555555555555555556666666666666777778402000010000010000244677888899aaaaaaaa42777776666666666666655555555555555555566666666666777777786000110000000011111367679aaaaaaaaaaaaa8477777777776666666666555555555555556666666666666777777778300000000000101014567778744101348aaa767677777777777666666666666655555555556666666666666777777788000000000001111255555444357532224785135777777777777666666666666555555555566666666667777777777778110014563100122455554320367002258a94622787777777777777666666666666555556666666666777777777777788300253634974233556679997444578aa9aaa6368877777777777777666666666665556666666666667777777777777787003668403875554456678aaaaaaaaa888aa89a8887877777777777776666666665556666666666677777777777778789800578635965544444566779aaaa868a9aaaaa78888887777777777776666666656666666666677777777777777778889500669a443444445566778aaaa9525212558a888888888877777777776666666666666666667777777777777788788889610256982234444567788889aaa8444449a88888888888777777777766666666666666667777777777777777888888889720043233344445567777789888888878a888888888888777777777766666666666666777777777777778888888888889a401422234334455566665433345344468888888888888777777777776666666666667777777777777778888888888889aa65332232223344434445665568aa6898888888888888887777777776666666666777777777777778888888888888889aa5333222222223333333333200058988888888888888877777777776666666666777777777777788888888888888889aa533443222221123344445666669999888888888888888777777777776666666777777777777788888888888888899aaa5344433322211111223343445a99999998888888888888777777777766666667777777777788888888888888899a85265444444334332111010001319a99999999998888888888877777777766666677777777788888888888888888898100055444444444554443455689805a999999999998888888887777777777666677777777777888888888888888899800003344444454444444445567782009aaa999999999998888888777777777766777777777788888888888888999aa820012233444454444433345556775000117aaaa9999999988888888877777777677777777787888888888899aaa852000103233334444544455555555555001111000368aaaa9999988888887777777767777777777788888899aa9742000001111233223444444444555444444101111111100002479aaa99888887777777777777777777888899a9753000000110000011342334333444444444444320111111111111110001368aa998888777777777777777788999731000111110010011000114554443345434444554430011111111111111111111003589998877777777777778897521000111111111111011100010598876357654555665400111111111111111111111111111369887777777777889511111111111111110111011111111009aaa769877668a740011112211111111111111111111111126987777777778820111111111111111111110111110000017aaaaaaa99996000100000001111111111111111111111111498777777787101111111111111111111110000000000000049aaaaaa80001111000011111111111111111111111111114987777787101011111111111111111111111110000000000006aaa2001111111111111111111111111111111111111115877777810000011110111111111111001111111110000000000200111100011111111111111111110111111111111111887778601000100110111101111111111001111111101111001112100000111111111111111111110111111111101110587778010000010110011101111111111111001111111111111100000111111111111111111111110101101111102110197783110100010010010011111111111111111111111111134001111111111111111111111111110000001111001110068770200000000000010001111111111111111111111110101111111111111111111111111111110000001011001111019850100000000000000001111111111111111111111001111111011111111111111111111111111000000000011111107841000000000000000001111111111111111111110001111111101111111111111111111111111110000000011111103860000000000000000000111111111111111111110101111001100111111111111111111111110000000001111111111930100000000000000000001111111111111111111011111110100011111111111111111111111000000001111111111900110000000000000100000111111111111111111011111111110011111111111111110011111000000001111111111601100000000000000000000000011111111111111011111111110001111111111111100011000000000001111111111711000011000000000000000000001100001111110011111111110001101110000111100011100000000111111111111a21100000000000000000100000100000000111110011111111110000001111000011000011110000000000001111111700000000000000000000000001100000000011100111111111111000000111000011100001110000000011111101135861000000000000000000000111000000000011100111111111111000000111100001111010000000000011222334489785321111000000000000001110000000001111100111111111111100000111110001111111000002345556555555578784333333333321000000011100000000111110001111111111111110000011110000111100000001345556666666678774333333433210000000011000000000111110001111111111111110000011111000011110000001345567666666578763333333332210500000011000000111111100111111111111111111000001111111001111110000245566666676578" data-colunas="96" data-linhas="60"><img src="../img/cofundador-gabriel-caracteres.webp" alt="Gabriel, cofundador e CTO da HeptaCore" width="320" height="400" loading="lazy"></div><figcaption><b>Gabriel</b><span>Cofundador e CTO · Desenvolvedor</span></figcaption></figure>
+      <figure><div class="retrato" data-estilo="caracteres" data-retrato="112233444444333443322333333333333333332112345677777777777788888888888888888888887533333467777888345555667777776643222323333222222333333467888888777777788888888888888888777887776433333467777777665567777888888754222224444333445555443567777777777777778887777888878888888888765322223467777777755556667777666764323323333322345554443467777888888888888888888888888888888887764334566678877777654343333333333555544333332222223322233568877631122235667876666666778765555544433456888888888877643332333333333345654323222222222222344320000111220000101112322223567653222222222457788888888777543333344443333333332221111111112456410023212430000123121000111233346787544556543346777788877777444554455554333444444322223344467765034310000034323110000000012124446787545677754467777877777777667766665444434555445443456667885222221134103423224211110111211132467765445777777788877777777777788766543343222234566667788888850220000101111242323210001001100011147654456777777777777777777888787654222443224577788888888888501302100111000263211221011100000110023766677777777888888778888888554333333444567888888888888888300222000001121000000000000100000112342555446654567778887777777888333223332223578888888888888776100143000003552235676321110000002224311233234554555667777777777777344433332333357898888888888763000000000008a96127aaaa988764334332000232223233457777777777887777783555334444432468888888888876530000012357aaa993227689aaaaa83882132102331122222456777788877788888943333566444434688888888887654400017aaaaaaaaaa9432567a98886487798213213344333223567889999889999a9655677875555666777777777765437300599aaaaaaaaaaaa98aaaaaa999aa996022114555544334578999a9887899875655556654444334455666666666546a319975434347888aaaa98aaaaaaaaaaa9400035444555545556788876555676424322222222233222234678888888aa8659876533420001246877776444545588800133444445565554555566545543322233443333333334432246788777a933899a9855545521269a96000000133336809a63345555677655545555455543225556665554332346776545788776aaa6899aaaaaaa99aaa89aa88767755225678572734455555655555554434455444366555545544333346788656787775aa47889999aaaaaa8889a988aa999aaaa9871aa63455555556665554434455555656666555555554445689975677777759468788899aaaa9778999868aaaaaaa9875aa7234444444666654433345555555555555554455543333467667888877774698988999aa98789aa997aaaa99877775a42344444445556554444444555666544455555555554211223457889887775689999a9999a810244312aaa999978965302455544345555544555544445556644455555665544455567788888877663679889899aaaa96200038aa99999898464444555444455555555444444333334555555544455554456788988876544401689789a978899aaaaa99aaa999988445555555544444555566554444433322244444333445666555678888887643310017889985444454233343004889885355555554444444445555555555445543343333334445567788888788887644211200556789aa8667888768a9789874035555555544445554444444565555555444444444321123456788888887545311113102358777887654567899886310015544444455544454422123444445555555433332110123456677778876433111111222127aaa9aaaaaaa999871011211444445555555544443333333344434445653332211234443445777787761411111113222018aaaaaaaaaaa72011121113234445555555555544443223333334445432343211345555667777654315011111112312001334445542001112111024233333455555555443332222344444441137aa98898888887755433452150111111111313200000000013122111111234465443344555555443322234444554423469aaaaa97654444444544421501111111111124122221024002111111121260555666555555455665433233444454764689853344444444443434431501200111113324111102310110111111111141243444455566655565433332222334a95444443343443444444444441120241001221212210133201323211111111132441354365434445566433433321011544433334444444444555544453510022120132333320023011222221111110113541444256544444442554543332001432355766665544444455544444653001134132124433320012332110111001434552445245655454455265433210023561665555565555444455454545665531012322433321000012202322100255634554435336665455556245642743234634655555566555545455555545665455521240000100023333332232445544545555446426666655666536561554444507645455556665655555555555566545543643332223333223254310145656665555556426656656666716455154444156546555556565655555555555666654545665456545454203324555665666666555556434655665655634556445365366445455555665665555555555665665446555444444542455656556666656656555566434765564555662645646445555445545554556676656666555655566535555666655633555655555566666665666667644665555455563554554545265445555455566676666666565566666655555555545553555555555566566666666666666565555555556265455555165445555565556666666666666666665555555555554453555555555555566666666666655565554555555355455655265445555454455556566656666655555555555555555663655555555556555556655656644566554545555436555555255455444555455556566656566655656555545555555563555565555556565556655565544465554545555533655555255555445654444455555655556655555555545555555564555555555555555566555665555555554444555562555555245556444544444455555555555555555655544555555554445555555555555555655555445556555454555556345555245554354455444445565556565655565555553555555555555555555555555555556554444555545555455555556554325556554444444444555555555655555556554665556554555555555555555555655554445555444444445545554545214555544544444444555555555555555556554655555564445555555555555565665554445555444444445545554445334555544545554444455555555555555545555566555554555555555555555555655544545555444544444546554555554555544456544444445555555555555556556436554455555555555555555555555544445555444444444546645436423455534455544444445555555655555556555634655455555555555555555555555544446555444444444445554153334555535645444444455565665565666646555544555444455555555555555555555554545554444444444446530462444545446455544455445655665555555656556565555544554455555555555556555564545555444444445455204641242454445454344454555666566666555555555556555654455534555555556656555555445555455544455555036301" data-colunas="96" data-linhas="60"><img src="../img/cofundador-victor-caracteres.webp" alt="Victor, cofundador e CMO da HeptaCore" width="320" height="400" loading="lazy"></div><figcaption><b>Victor</b><span>Cofundador e CMO · Product Designer</span></figcaption></figure>
+    </div>
+    <p>A HeptaCore começou com dois amigos que se conheceram na igreja e tinham os mesmos planos: crescer, e crescer fazendo tecnologia. O Gabriel foi ser desenvolvedor e passou a criar sistemas. O Victor foi ser Product Designer e passou a desenhar produtos que as pessoas entendem de primeira.</p>
+    <p>Hoje, os dois juntam o que cada um sabe fazer para ser o time de tecnologia das empresas que ainda não têm um. <b>O Gabriel cuida de como o sistema funciona por dentro, e o Victor cuida para que ele seja simples de usar.</b></p>
+
+    <!-- 12 · a oferta: o diagnóstico gratuito, o que a pessoa recebe e a reversão do risco, numa caixa com o botão -->
+    <h2 class="artigo__h2">Como começar: o diagnóstico gratuito</h2>
+    <p>O primeiro passo é uma conversa com a nossa equipe. Olhamos o processo da sua empresa com você e entregamos um plano por escrito com estes quatro itens:</p>
+    <div class="artigo__oferta">
+      <ul class="artigo__entregas" role="list">
+        <li><svg class="icone" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-check"/></svg><span><b>O mapa do processo:</b> o caminho do cliente, do primeiro contato até a entrega.</span></li>
+        <li><svg class="icone" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-check"/></svg><span><b>Os pontos de retrabalho:</b> onde a equipe faz a mesma tarefa duas vezes.</span></li>
+        <li><svg class="icone" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-check"/></svg><span><b>Os 3 primeiros ganhos:</b> as tarefas que um sistema resolveria primeiro.</span></li>
+        <li><svg class="icone" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-check"/></svg><span><b>O plano:</b> o que construir, em que ordem e o que resolver sem um sistema novo.</span></li>
+      </ul>
+      <p class="artigo__garantia"><b>O plano é seu, contratando ou não.</b> Se fizer sentido seguir, a proposta vem depois, com o escopo e o resultado combinados por escrito.</p>
+      <a class="botao botao--principal" href="../agendar.html" data-evento="destino" data-origem="artigo-oferta">Agendar meu diagnóstico gratuito</a>
+      <ul class="artigo__selos" role="list"><li>Gratuito</li><li>Sem compromisso</li><li>Plano por escrito</li><li>Brasil todo</li></ul>
+    </div>
+
+    <!-- 13 · as dúvidas: as objeções que sobram antes do clique -->
+    <h2 class="artigo__h2">Perguntas frequentes</h2>
+    <div class="artigo__duvidas">
+      <details><summary>O diagnóstico é gratuito mesmo?</summary><p>Sim. Você não paga pelo diagnóstico e recebe o plano por escrito, mesmo que decida não contratar.</p></details>
+      <details><summary>Preciso trocar as ferramentas que já uso?</summary><p>Na maior parte dos projetos, não. A integração liga o sistema novo ao WhatsApp, ao Pix, à nota fiscal e ao sistema de gestão que a empresa já tem.</p></details>
+      <details><summary>A minha equipe não é de tecnologia. Ela vai conseguir usar?</summary><p>O sistema é desenhado a partir do jeito que a equipe já trabalha, e o treinamento faz parte do projeto.</p></details>
+      <details><summary>Vocês atendem a minha cidade?</summary><p>A HeptaCore atende empresas de todo o Brasil, com as conversas e os treinamentos à distância.</p></details>
+    </div>
+  </div>
+</article>
+</div>
+
+<!-- 14 · a chamada final: o painel azul de ponta a ponta -->
+<section class="painel-cor tema-azul artigo-final" id="artigo-final">
+  <span class="planta-linhas" aria-hidden="true"></span>
+  <div class="artigo-final__conteudo">
+    <span class="etiqueta">Próximo passo</span>
+    <h2 class="t-h2">Hoje à noite, o WhatsApp pode responder <span class="destaque">sem você</span></h2>
+    <p class="t-sub">Comece pelo diagnóstico gratuito. Você sai da conversa com o mapa do seu processo e as três primeiras tarefas que um sistema pode fazer pela sua equipe.</p>
+    <p><a class="botao botao--principal" href="../agendar.html" data-evento="destino" data-origem="artigo-final">Agendar meu diagnóstico gratuito</a></p>
+  </div>
+</section>
+</main>
+
+<div class="planta">
+<!-- 15 · as fontes e o aviso: a transparência do advertorial -->
+<footer class="bloco artigo-rodape">
+  <span class="bloco__passa"></span>
+  <div class="artigo__coluna">
+    <p class="artigo-rodape__rotulo">Fontes</p>
+    <ol class="artigo-rodape__fontes">
+      <li id="fonte-1">Pesquisa Sebrae e FGV IBRE sobre o uso de inteligência artificial nos pequenos negócios, 2025, citada pela Omie: <a href="https://www.omie.com.br/blog/inteligencia-artificial-pequenos-negocios-sebrae/" rel="noopener">omie.com.br</a>. <a href="#nota-1" aria-label="Voltar ao texto">↩</a></li>
+    </ol>
+    <p class="artigo-rodape__aviso">Este artigo é um conteúdo da HeptaCore sobre os serviços que ela oferece. A cena do começo junta situações comuns na rotina de donos de empresa e não descreve uma pessoa real.</p>
+    <p class="artigo-rodape__base"><a href="../index.html"><img src="../img/logo-azul.svg" alt="HeptaCore" width="142" height="24"></a><span>© 2026 HeptaCore · <a href="../politica-de-privacidade.html">Política de privacidade</a></span></p>
+  </div>
+</footer>
+</div>
+<!-- ===== fim da seção: artigo ===== -->
+</body>
+</html>

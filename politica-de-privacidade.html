@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidade | HeptaCore</title>
+<meta name="description" content="Como a HeptaCore usa os dados de quem preenche o formulário do diagnóstico ou recebe um contato da empresa, e os seus direitos pela LGPD.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#F7FBFF">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/space-grotesk-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<!-- Fora do atraso (decisão do usuário): o mosaico -->
+<script src="js/mosaico.js" defer data-fora-do-atraso></script>
+<script data-atrasar data-src="script.js"></script>
+<!-- rastreamento: o código do Google Tag Manager entra aqui, na etapa 6, preso ao consentimento (skills/lgpd.md) -->
+<script>
+/* ===== carregador dos scripts ===== */
+// Todo JavaScript carrega depois da primeira interação (toque, clique, tecla, roda ou movimento do
+// mouse), na ordem da página, para não pesar na carga. O arquivo atrasado leva data-atrasar e data-src
+// no lugar do src, e o código escrito na página leva data-atrasar e type="text/atrasado". O que fica
+// fora do atraso entra do jeito normal e leva data-fora-do-atraso.
+(() => {
+  const html = document.documentElement;
+  // A classe js liga o estado inicial dos efeitos. Com o script.js atrasado, ela entra só quando ele
+  // roda, e a página aparece pronta até a primeira interação.
+  if (!document.querySelector('script[data-atrasar][data-src$="script.js"]')) html.classList.add('js');
+
+  const INTERACOES = ['pointerdown', 'keydown', 'touchstart', 'wheel', 'mousemove'];
+  let pronto = false;
+  const pendentes = [];
+  const carregar = () => {
+    INTERACOES.forEach((ev) => removeEventListener(ev, carregar, { passive: true }));
+    if (window.CriativiaAtrasado) return;
+    window.CriativiaAtrasado = true;
+    window.CriativiaInteracao = performance.now();
+    const fila = [...document.querySelectorAll('script[data-atrasar]')];
+    const proximo = () => {
+      const original = fila.shift();
+      if (!original) {
+        pronto = true;
+        pendentes.splice(0).forEach((el) => (el.tagName === 'FORM' ? el.requestSubmit() : el.click()));
+        return;
+      }
+      const novo = document.createElement('script');
+      novo.setAttribute('data-depois', '');
+      if (original.dataset.src) {
+        novo.src = original.dataset.src;
+        novo.onload = novo.onerror = proximo;
+        original.after(novo);
+      } else {
+        novo.textContent = original.textContent;
+        original.after(novo);
+        proximo();
+      }
+    };
+    proximo();
+  };
+  INTERACOES.forEach((ev) => addEventListener(ev, carregar, { passive: true }));
+
+  // Um clique num botão rastreado ou um envio de formulário antes de os scripts chegarem espera por
+  // eles e acontece logo depois, com o destino, a campanha e o evento. O clique também conta como
+  // interação, para quem navega pelo leitor de tela.
+  const segurar = (ev) => {
+    if (pronto) return;
+    const alvo = ev.type === 'submit' ? ev.target : ev.target.closest && ev.target.closest('[data-evento]');
+    if (!alvo) return;
+    ev.preventDefault();
+    if (!pendentes.includes(alvo)) pendentes.push(alvo);
+    carregar();
+  };
+  addEventListener('click', segurar, true);
+  addEventListener('submit', segurar, true);
+})();
+/* ===== fim do carregador dos scripts ===== */
+</script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  
+  
+  <symbol id="i-whatsapp" viewBox="0 0 20 20"><path d="M3 3h14v11H8l-4 3.5V14H3z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 8.5h6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-planilha" viewBox="0 0 20 20"><path d="M3 3h14v14H3zM3 8h14M3 12.5h14M8 3v14" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-site" viewBox="0 0 20 20"><path d="M2 3.5h16v13H2zM2 7.5h16M5 5.5h1M8 5.5h1" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-funil" viewBox="0 0 20 20"><path d="M2.5 3.5h15l-5.5 7v6l-4-2v-4z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-busca" viewBox="0 0 20 20"><path d="M8.5 14.5a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM13 13l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-agenda" viewBox="0 0 20 20"><path d="M3 4.5h14v12.5H3zM3 8.5h14M7 2.5v4M13 2.5v4M7 12h2v2H7z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-pix" viewBox="0 0 20 20"><path d="M10 2.5l7.5 7.5-7.5 7.5L2.5 10zM6.5 10h7" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-nota" viewBox="0 0 20 20"><path d="M4.5 2.5h7.5l3.5 3.5v11.5h-11zM12 2.5v3.5h3.5M7.5 10h5M7.5 13h5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-painel" viewBox="0 0 20 20"><path d="M3 3h14v14H3zM6.5 14v-3M10 14V7M13.5 14V9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-automacao" viewBox="0 0 20 20"><path d="M16 9a6 6 0 0 0-11-2.5M4 11a6 6 0 0 0 11 2.5M5 3v3.5h3.5M15 17v-3.5h-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-integracao" viewBox="0 0 20 20"><path d="M2.5 6.5h5v5h-5zM12.5 8.5h5v5h-5zM7.5 9h2.5v2h2.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-ia" viewBox="0 0 20 20"><path d="M5.5 5.5h9v9h-9zM8.5 8.5h3v3h-3zM8 2.5v3M12 2.5v3M8 14.5v3M12 14.5v3M2.5 8h3M2.5 12h3M14.5 8h3M14.5 12h3" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-pessoa" viewBox="0 0 20 20"><path d="M7 3h6v6H7zM3.5 17.5v-3.5h13v3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  
+  <symbol id="i-clinica" viewBox="0 0 20 20"><path d="M7.5 2.5h5v5h5v5h-5v5h-5v-5h-5v-5h5z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-caminhao" viewBox="0 0 20 20"><path d="M1.5 4.5h10v9h-10zM11.5 7.5h4l3 3v3h-7M5 16.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM14.5 16.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-escritorio" viewBox="0 0 20 20"><path d="M2.5 6h15v11h-15zM7 6V3h6v3M2.5 10.5h15M9 9.5h2v2H9z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-loja" viewBox="0 0 20 20"><path d="M3 8v9h14V8M2 3.5h16L17 8H3zM8 17v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  
+  <symbol id="i-email" viewBox="0 0 20 20"><path d="M2.5 4.5h15v11h-15zM2.5 5l7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 20 20"><path d="M10 17.5a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zM10 5.5V10h3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  
+  <symbol id="i-seta" viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="M3.5 10.5l4 4 9-9" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 20 20"><path d="M10 3.5v13M3.5 10h13" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-menos" viewBox="0 0 20 20"><path d="M3.5 10h13" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-fechar" viewBox="0 0 20 20"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+</svg>
+<main>
+<!-- ===== seção: politica ===== -->
+<div class="planta">
+<article class="bloco secao politica" id="politica">
+  <span class="bloco__passa"></span>
+  <a class="obrigado__logo" href="index.html" aria-label="HeptaCore (voltar para a página inicial)"><img src="img/logo-azul.svg" alt="HeptaCore" width="142" height="24"></a>
+  <div class="politica__texto">
+    <span class="etiqueta">Privacidade</span>
+    <h1 class="t-h2">Política de privacidade</h1>
+    <p class="t-nota">Atualizada em <time data-versao datetime="2026-12-02">2 de dezembro de 2026</time>.</p>
+
+    <p class="t-corpo">Esta política explica quais dados a HeptaCore coleta pelo site e pelos contatos que faz com empresas, para que eles servem, com quem eles são compartilhados e como você pede para ver, corrigir ou apagar os seus dados. Ela segue a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, a LGPD).</p>
+
+    <h2 class="t-h3">Quem cuida dos seus dados</h2>
+    <p class="t-corpo">O controlador dos dados, quem decide como eles são usados, é a HeptaCore, [FALTA: razão social], CNPJ 58.678.757/0001-19, com endereço em [FALTA: endereço completo].</p>
+    <p class="t-corpo">Os pedidos sobre os seus dados chegam pelo e-mail <a class="link" href="mailto:contato@heptacore.com.br">contato@heptacore.com.br</a>, o canal de atendimento sobre a LGPD. A HeptaCore é um agente de tratamento de pequeno porte e, por isso, não indica um encarregado, como permite a Resolução CD/ANPD nº 2/2022.</p>
+
+    <h2 class="t-h3">Os dados que a HeptaCore coleta e para que eles servem</h2>
+    <div class="politica__tabela" role="region" aria-label="Os dados de cada forma de contato" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Onde</th><th scope="col">Dados</th><th scope="col">Para quê</th><th scope="col">Por quanto tempo</th></tr></thead>
+        <tbody>
+          <tr><td>Formulário do diagnóstico gratuito</td><td>Nome, WhatsApp, e-mail, nome da empresa, setor, tamanho da equipe, o que mais toma o tempo da equipe e, se você quiser, o que a empresa já usa. Junto, vão a página de onde o formulário foi enviado e a campanha do link, quando existe.</td><td>Falar com você pelo WhatsApp e pelo e-mail, marcar a conversa do diagnóstico e preparar essa conversa a partir das suas respostas</td><td>Até 2 anos depois do último contato</td></tr>
+          <tr><td>E-mail e WhatsApp com a HeptaCore</td><td>O que você escrever, com o seu nome, o seu e-mail e o seu telefone</td><td>Responder você, marcar e fazer o diagnóstico, apresentar a proposta e, se você contratar, atender a sua empresa</td><td>Até 2 anos depois do último contato ou, para quem é cliente, enquanto durar o contrato e o prazo que a lei pede depois dele</td></tr>
+          <tr><td>Contato da HeptaCore com empresas</td><td>O nome da empresa, o nome do sócio, o e-mail e o telefone da empresa, tirados do cadastro público de empresas (CNPJ) da Receita Federal</td><td>Apresentar a HeptaCore e oferecer o diagnóstico gratuito a empresas que podem se interessar</td><td>Até 2 anos depois do último contato; quem pede para sair entra numa lista para nunca mais receber contato</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="t-corpo">Os dados que você manda pelo formulário e nas conversas servem para atender o pedido que você fez, o que a LGPD permite no art. 7º, inciso V. O formulário pede só os dados que esse atendimento usa.</p>
+    <p class="t-corpo">O contato com empresas que ainda não falaram com a HeptaCore segue o legítimo interesse (art. 7º, inciso IX): ele usa só dados profissionais de um cadastro público, diz de onde veio o contato e tem uma saída simples. Para não receber mais nada, responda "SAIR" a qualquer mensagem, ou escreva para <a class="link" href="mailto:contato@heptacore.com.br">contato@heptacore.com.br</a>.</p>
+    <p class="t-corpo">Quando você abre o site, a empresa que hospeda o site registra o endereço IP e o navegador por um tempo curto, para proteger o site contra ataques e erros. Esse registro segue o legítimo interesse (art. 7º, inciso IX) e não é usado para identificar quem visita.</p>
+    <p class="t-corpo">Hoje, o site não usa cookies de análise nem de anúncio. Quando eles entrarem, um aviso de cookies vai pedir o seu aceite antes, e esta política vai listar cada um.</p>
+    <p class="t-corpo">As conversas pelo WhatsApp acontecem no aplicativo, que segue a política de privacidade da Meta.</p>
+
+    <h2 class="t-h3">Com quem os dados são compartilhados</h2>
+    <p class="t-corpo">Os dados não são vendidos. Eles passam só pelas empresas que fazem o site e o atendimento funcionarem, e cada uma usa os dados apenas para o serviço contratado:</p>
+    <ul class="t-corpo politica__lista">
+      <li>[FALTA: a empresa de hospedagem do site], que hospeda o site;</li>
+      <li>[FALTA: o nome do CRM], o sistema que guarda os contatos e o andamento de cada atendimento;</li>
+      <li>[FALTA: a ferramenta de e-mail], que envia os e-mails da HeptaCore;</li>
+      <li>a Meta, dona do WhatsApp, pelo qual a equipe conversa com você.</li>
+    </ul>
+    <p class="t-corpo">Essas empresas podem guardar os dados em servidores fora do Brasil, como nos Estados Unidos. A transferência segue o art. 33 da LGPD, com as garantias de proteção que esses fornecedores oferecem nos contratos deles. Os dados também podem ser entregues a uma autoridade, quando uma lei ou uma ordem judicial exigir.</p>
+
+    <h2 class="t-h3">Os seus direitos</h2>
+    <p class="t-corpo">Pela LGPD (art. 18), você pode pedir, a qualquer momento:</p>
+    <ul class="t-corpo politica__lista">
+      <li>a confirmação de que os seus dados são usados e uma cópia deles;</li>
+      <li>a correção de um dado errado ou desatualizado;</li>
+      <li>a exclusão dos dados;</li>
+      <li>a lista das empresas que receberam os seus dados;</li>
+      <li>a portabilidade dos dados para outro fornecedor;</li>
+      <li>a oposição ao contato com empresas e a revogação de um consentimento, que valem dali para a frente.</li>
+    </ul>
+    <p class="t-corpo">Para fazer o pedido, escreva para <a class="link" href="mailto:contato@heptacore.com.br">contato@heptacore.com.br</a>. A resposta chega em até 15 dias. Se você achar que o pedido não foi atendido, pode reclamar na Autoridade Nacional de Proteção de Dados (ANPD), pelo site gov.br/anpd.</p>
+
+    <h2 class="t-h3">Como os dados são protegidos</h2>
+    <p class="t-corpo">O site usa conexão segura (HTTPS), e só as pessoas da HeptaCore que atendem os contatos acessam os dados. Se acontecer um incidente de segurança que traga risco para você, você e a ANPD recebem o aviso, como manda a lei.</p>
+
+    <h2 class="t-h3">Mudanças nesta política</h2>
+    <p class="t-corpo">Quando esta política mudar, a data no começo da página muda junto.</p>
+  </div>
+</article>
+</div>
+<!-- ===== fim da seção: politica ===== -->
+</main>
+
+<!-- ===== seção: rodape ===== -->
+<div class="planta">
+<footer class="bloco rodape-colunas" id="rodape">
+  <span class="bloco__passa"></span>
+  <div class="rodape-colunas__grade">
+    <div class="rodape-colunas__marca">
+      <a class="rodape-colunas__logo" href="index.html" aria-label="HeptaCore (voltar ao início)"><img src="img/logo-azul.svg" alt="" width="142" height="24"></a>
+      <p class="rodape-colunas__frase">O núcleo se completa com você.</p>
+      <ul class="rodape-colunas__contatos" role="list">
+        <li><svg class="icone" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-email"/></svg><a href="mailto:contato@heptacore.com.br" data-evento="contato" data-origem="rodape">contato@heptacore.com.br</a></li>
+        <!-- o WhatsApp volta quando o número estiver decidido (escondido a pedido do usuário, 03/12/2026):
+        <li><svg class="icone" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>[FALTA: WhatsApp]</span></li> -->
+      </ul>
+    </div>
+    <nav class="rodape-colunas__coluna" aria-labelledby="rodape-pagina">
+      <p class="rodape-colunas__titulo" id="rodape-pagina">Página</p>
+      <ul class="rodape-colunas__links" role="list">
+        <li><a href="index.html#o-que-fazemos">O que fazemos</a></li>
+        <li><a href="index.html#metodo">Método Hepta</a></li>
+        <li><a href="index.html#quem-faz">Quem faz</a></li>
+        <li><a href="index.html#duvidas">Dúvidas</a></li>
+      </ul>
+    </nav>
+    <nav class="rodape-colunas__coluna" aria-labelledby="rodape-acao">
+      <p class="rodape-colunas__titulo" id="rodape-acao">Diagnóstico</p>
+      <ul class="rodape-colunas__links" role="list">
+        <li><a href="agendar.html" data-evento="destino" data-origem="rodape">Agendar meu diagnóstico gratuito</a></li>
+        <li><span>Atendemos todo o Brasil</span></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="rodape-colunas__legal"><span>© 2026 HeptaCore · CNPJ 58.678.757/0001-19</span><span class="rodape-colunas__politicas"><a href="politica-de-privacidade.html">Política de privacidade</a></span></div>
+</footer>
+</div>
+<!-- ===== fim da seção: rodape ===== -->
+</body>
+</html>

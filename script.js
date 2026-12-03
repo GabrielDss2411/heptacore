@@ -23,8 +23,10 @@
     PARAMETROS.forEach((p) => { if (atual.has(p)) dados[p] = atual.get(p); });
     return dados;
   };
+  // Os endereços relativos partem da pasta do script.js (a raiz do site), para valer também nas páginas de subpastas, como site/artigos/
+  const RAIZ = (document.currentScript && document.currentScript.src) || location.href;
   const comCampanha = (endereco) => {
-    const url = new URL(endereco, location.href);
+    const url = new URL(endereco, RAIZ);
     Object.entries(campanha()).forEach(([p, v]) => url.searchParams.set(p, v));
     return url.toString();
   };
@@ -38,7 +40,11 @@
 
   // Botões com data-evento="destino" levam ao DESTINO, com os parâmetros de campanha
   document.querySelectorAll('[data-evento="destino"]').forEach((botao) => {
-    if (DESTINO) botao.href = comCampanha(DESTINO);
+    if (!DESTINO) return;
+    const url = new URL(comCampanha(DESTINO));
+    // A porta de entrada (data-entrada="demanda") segue junto, para o formulário abrir com ela marcada
+    if (botao.dataset.entrada) url.searchParams.set('entrada', botao.dataset.entrada);
+    botao.href = url.toString();
   });
   // Todo elemento com data-evento registra o clique, com a seção de origem
   document.querySelectorAll('[data-evento]').forEach((el) => {
@@ -234,6 +240,128 @@
   conversas.forEach((c) => ver.observe(c.el));
 })();
 /* fim do efeito: mensagens-que-chegam */
+
+/* cabecalho: fixo no topo, com a cor da seção que passa embaixo dele */
+(() => {
+  const cabecalho = document.querySelector('[data-cabecalho]');
+  if (!cabecalho) return;
+  const azuis = [...document.querySelectorAll('.tema-azul')];
+  const atualizar = () => {
+    // no topo da página, sem fundo (aparece o hero); depois, a cor sólida da seção de baixo
+    cabecalho.toggleAttribute('data-rolado', window.scrollY > 8);
+    const linha = cabecalho.getBoundingClientRect().bottom;
+    const sobreAzul = azuis.some((s) => { const r = s.getBoundingClientRect(); return r.top < linha && r.bottom > linha; });
+    if (sobreAzul) cabecalho.setAttribute('data-fundo', 'azul'); else cabecalho.removeAttribute('data-fundo');
+  };
+  atualizar();
+  addEventListener('scroll', atualizar, { passive: true });
+  addEventListener('resize', atualizar);
+})();
+/* fim do cabecalho */
+
+/* efeito: ilustracoes-vivas */
+/*
+ * As ilustrações vivas (efeito próprio do projeto, pedido do usuário em 02/12/2026, no estilo dos cards da Firecrawl):
+ * os cards de interface e os gráficos se mexem sozinhos enquanto estão na tela, como um sistema trabalhando.
+ * O ritmo vem da medição da referência (efeitos.md): a faixa de destaque passa em 1000 ms, linear; a linha entra
+ * em 400 ms, desacelerando; o status assenta com a mola de 700 ms.
+ *   data-viva="lista"    as linhas de um .ui__lista são processadas uma a uma, e o ciclo recomeça
+ *   data-viva="conversa" a conversa de WhatsApp (data-conversa) se repete enquanto o card está na tela
+ *   data-viva="numeros"  os números de um .ui__numeros contam do zero e depois sobem de vez em quando
+ *   data-viva="barras"   as barras crescem do zero com os números contando, e um brilho atravessa de tempos em tempos
+ *   data-viva="tarefas"  as caixinhas das tarefas marcam uma a uma
+ *   data-viva="site"     as linhas do site de exemplo cintilam e o botão é clicado
+ * Fora da tela, tudo para. Com prefers-reduced-motion, nada se mexe e tudo fica no estado final.
+ */
+(() => {
+  const vivas = [...document.querySelectorAll('[data-viva]')];
+  if (!vivas.length || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const conta = (el, ate, ms) => {
+    const de = 0, t0 = performance.now();
+    const passo = (t) => { const k = Math.min(1, (t - t0) / ms); el.textContent = Math.round(de + (ate - de) * (1 - Math.pow(1 - k, 3))) + (el.dataset.vivaSufixo || ''); if (k < 1) requestAnimationFrame(passo); };
+    requestAnimationFrame(passo);
+  };
+  const ciclos = {
+    // as linhas são processadas uma a uma: a faixa passa, o status mostra os três pontos e depois assenta
+    lista(el, depois) {
+      const linhas = [...el.children];
+      linhas.forEach((l) => l.setAttribute('data-viva-estado', 'espera'));
+      linhas.forEach((l, i) => {
+        depois(250 + i * 650, () => l.setAttribute('data-viva-estado', 'processando'));
+        depois(250 + i * 650 + 900, () => l.setAttribute('data-viva-estado', 'pronto'));
+      });
+      return 250 + linhas.length * 650 + 3400;
+    },
+    // a conversa volta ao começo e chega de novo, com os três pontos nas mensagens recebidas
+    conversa(el, depois) {
+      const msgs = [...el.querySelectorAll('[data-mensagem]')];
+      msgs.forEach((m) => m.removeAttribute('data-mensagem-estado'));
+      let t = 400;
+      msgs.forEach((m) => {
+        const recebida = m.dataset.mensagem === 'recebida';
+        const espera = parseInt(m.dataset.mensagemEspera, 10) || (recebida ? Math.min(1600, Math.max(700, m.textContent.trim().length * 22)) : 550);
+        if (recebida) depois(t, () => m.setAttribute('data-mensagem-estado', 'digitando'));
+        t += espera;
+        depois(t, () => m.setAttribute('data-mensagem-estado', 'chegou'));
+        t += 300;
+      });
+      return t + 4200;
+    },
+    // os números contam do zero; depois, de vez em quando, um pedido entra e outro sai
+    numeros(el, depois) {
+      const bs = [...el.querySelectorAll('b')];
+      bs.forEach((b) => { b.dataset.vivaValor ??= b.textContent.trim(); conta(b, +b.dataset.vivaValor, 700); });
+      [2200, 3800, 5400].forEach((t, k) => depois(t, () => {
+        const b = bs[k % 2 === 0 ? 0 : bs.length - 1];
+        b.textContent = +b.textContent + 1;
+        b.setAttribute('data-viva-pulo', ''); depois(t + 420, () => b.removeAttribute('data-viva-pulo'));
+      }));
+      return 7000;
+    },
+    // as barras crescem do zero com o número contando; depois, um brilho atravessa cada barra
+    barras(el, depois) {
+      [...el.querySelectorAll('li')].forEach((li, i) => {
+        const b = li.querySelector('b'), barra = li.querySelector('i');
+        b.dataset.vivaValor ??= parseInt(b.textContent, 10); b.dataset.vivaSufixo = '%';
+        barra.setAttribute('data-viva-estado', 'vazia');
+        depois(120 + i * 180, () => { barra.setAttribute('data-viva-estado', 'cheia'); conta(b, +b.dataset.vivaValor, 900); });
+        [2600, 6200].forEach((t) => depois(t + i * 220, () => { barra.setAttribute('data-viva-brilho', ''); depois(t + i * 220 + 1000, () => barra.removeAttribute('data-viva-brilho')); }));
+      });
+      return 9000;
+    },
+    // as caixinhas das tarefas marcam uma a uma, como trabalho repetido que volta todo dia
+    tarefas(el, depois) {
+      const caixas = [...el.querySelectorAll('li')];
+      caixas.forEach((li) => li.removeAttribute('data-viva-estado'));
+      caixas.forEach((li, i) => {
+        depois(300 + i * 700, () => li.setAttribute('data-viva-estado', 'processando'));
+        depois(300 + i * 700 + 1000, () => li.setAttribute('data-viva-estado', 'pronto'));
+      });
+      return 300 + caixas.length * 700 + 3000;
+    },
+    // o site de exemplo: as linhas cintilam como se carregassem, e o botão é clicado
+    site(el, depois) {
+      el.setAttribute('data-viva-estado', 'carregando');
+      depois(1400, () => el.setAttribute('data-viva-estado', 'pronto'));
+      depois(2600, () => el.setAttribute('data-viva-clique', ''));
+      depois(3000, () => el.removeAttribute('data-viva-clique'));
+      return 6000;
+    },
+  };
+  const estado = new Map();
+  const roda = (el) => {
+    const s = estado.get(el);
+    s.timers.forEach(clearTimeout); s.timers = [];
+    const depois = (ms, fn) => s.timers.push(setTimeout(fn, ms));
+    const dura = ciclos[el.dataset.viva](el, depois);
+    depois(dura, () => roda(el));
+  };
+  const para = (el) => { const s = estado.get(el); s.timers.forEach(clearTimeout); s.timers = []; };
+  vivas.forEach((el) => { if (ciclos[el.dataset.viva]) { estado.set(el, { timers: [] }); el.setAttribute('data-viva-ligada', ''); } });
+  const olho = new IntersectionObserver((es) => es.forEach((e) => { if (!estado.has(e.target)) return; if (e.isIntersecting) roda(e.target); else para(e.target); }), { threshold: 0.35 });
+  estado.forEach((_, el) => olho.observe(el));
+})();
+/* fim do efeito: ilustracoes-vivas */
 
 /* efeito: perguntas-em-sanfona */
 (() => {

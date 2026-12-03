@@ -39,4 +39,6 @@ Empresas que cresceram mais rápido que o processo: clínicas e consultórios, t
 
 ## Contato
 
+- E-mail: contato@heptacore.com.br
+- CNPJ: 58.678.757/0001-19
 - Agendar o diagnóstico gratuito: agendar.html
